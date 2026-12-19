@@ -1,0 +1,4 @@
+# Interaction and motion
+common.js skips animated section and top scrolling and card scrambling when reduced motion is requested. Normal animation paths remain. No new animation loops, listeners or layout polling added to the site. Kept existing responsive CSS, introduction and playback.
+
+At 1440 × 900 Chrome with reduce reached scrollY 2498 within 100 ms with no scramble timer. Normal mode measured 4 then 2498 with timer active on hover. Both modes passed language keyboard entry, Escape focus restoration, search focus and close. See after-motion runs. These samples do not measure sustained frame rate or all accessibility needs.

@@ -15,7 +15,7 @@ html {
 html,
 body {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -220,15 +220,13 @@ body {
 }
 
 .dropdown-categories li:hover .icon-plus,
-.consumer-col li:hover .icon-plus,
-.company-col li:hover .icon-plus {
+.company-col li:hover .icon-plus  {
     opacity: 0;
     transform: rotate(180deg);
 }
 
 .dropdown-categories li:hover .icon-minus,
-.consumer-col li:hover .icon-minus,
-.company-col li:hover .icon-minus {
+.company-col li:hover .icon-minus  {
     opacity: 1;
     transform: rotate(0);
 }
@@ -306,58 +304,14 @@ body {
 }
 
 
-/* =========================================================
-   CONSUMER DROPDOWN
-========================================================= */
 
-.consumer-dropdown {
-    gap: 32px;
-    min-height: 288px;
-    padding: 44px 32px;
-    background: #000;
-}
 
-.consumer-col {
-    flex: 1;
-}
 
-.consumer-col h4 {
-    margin-bottom: 10px;
-    color: #fff;
-    font-size: 13px;
-}
 
-.consumer-col p {
-    margin-bottom: 20px;
-    color: #fff;
-    font-size: 11px;
-    line-height: 1.5;
-}
 
-.consumer-col ul {
-    list-style: none;
-}
 
-.consumer-col li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 5px;
-    color: #fff;
-    font-size: 14px;
-    cursor: pointer;
-}
 
-.consumer-separator {
-    width: 1px;
-    margin: 0 16px;
-    background: #454545;
-}
 
-.toro {
-    color: #f00;
-    font-weight: 700;
-}
 
 
 /* =========================================================
@@ -983,8 +937,7 @@ body.mobile-menu-open {
 
     .nav-menu,
     .nav-actions,
-    .nav-dropdown,
-    .consumer-dropdown {
+    .nav-dropdown {
         display: none;
     }
 

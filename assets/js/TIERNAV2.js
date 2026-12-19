@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         button.addEventListener("click", function () {
 
-            const buttonText = normalize(this.textContent);
+            const buttonText = normalize(this.dataset.navigationContent || this.textContent);
 
             let targetSection = null;
 
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (!label) return;
 
-                const labelText = normalize(label.textContent);
+                const labelText = normalize(label.dataset.navigationContent || label.textContent);
 
                 if (buttonText === labelText) {
                     targetSection = section;

@@ -38,111 +38,23 @@ body {
 }
 
 
-/* =========================
-   CONSUMER PRODUCTS DROPDOWN
-========================= */
-
-.consumer-dropdown {
-    position: absolute;
-    top: 100%;
-    left: 0;
-
-    width: 100%;
-    min-height: 360px;
-
-    display: flex;
-
-    background: #f2f2f2;
-
-    padding: 55px 40px;
-
-    gap: 40px;
-
-    opacity: 0;
-    visibility: hidden;
-
-    transform: translateY(-20px);
-
-    transition:
-        opacity 0.4s ease,
-        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 0s linear 0.4s;
-
-    pointer-events: none;
-}
 
 
-.consumer-dropdown-item:hover .consumer-dropdown {
-    opacity: 1;
-    visibility: visible;
-
-    transform: translateY(0);
-
-    pointer-events: auto;
-}
 
 
-.consumer-separator {
-    width: 1px;
-
-    background: #000000;
-
-    margin: 0 20px;
-}
 
 
-.consumer-col {
-    flex: 1;
-}
 
 
-.consumer-col h4 {
-    font-size: 16px;
-
-    margin-bottom: 12px;
-}
 
 
-.consumer-col p {
-    font-size: 14px;
-
-    margin-bottom: 25px;
-
-    line-height: 1.5;
-}
 
 
-.consumer-col ul {
-    list-style: none;
-
-    padding: 0;
-
-    margin: 0;
-}
 
 
-.consumer-col li {
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    font-size: 17px;
-
-    font-weight: 400;
-
-    margin-bottom: 6px;
-
-    cursor: pointer;
-}
 
 
-.toro {
-    color: #FF0000;
 
-    font-weight: 700;
-}
 
 
 /* =========================
@@ -198,18 +110,8 @@ body {
 }
 
 
-.consumer-col li:hover .icon-plus {
-    opacity: 0;
-
-    transform: rotate(180deg);
-}
 
 
-.consumer-col li:hover .icon-minus {
-    opacity: 1;
-
-    transform: rotate(0deg);
-}
 
 
 /* =========================
@@ -1150,33 +1052,17 @@ body {
     }
 
 
-    .consumer-dropdown {
-        min-height: 288px;
-
-        padding: 44px 32px;
-
-        gap: 32px;
-
-        transform: translateY(-16px);
-    }
 
 
-    .consumer-separator {
-        margin: 0 16px;
-    }
 
 
-    .consumer-col h4,
     .dropdown-info h4,
     .dropdown-categories h4,
-    .company-col h4 {
+    .company-col h4  {
         font-size: 13px;
     }
 
 
-    .consumer-col h4 {
-        margin-bottom: 10px;
-    }
 
 
     .dropdown-info h4,
@@ -1186,16 +1072,10 @@ body {
     }
 
 
-    .consumer-col p {
-        font-size: 11px;
-
-        margin-bottom: 20px;
-    }
 
 
-    .consumer-col li,
     .dropdown-categories li,
-    .company-col li {
+    .company-col li  {
         gap: 8px;
 
         font-size: 14px;
@@ -1402,7 +1282,7 @@ body,
 
 html,
 body {
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 
@@ -1455,7 +1335,7 @@ html,
 body {
     width: 100%;
 
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 
@@ -2423,10 +2303,7 @@ body.mobile-menu-open .scroll-to-top {
 ========================================================= */
 
 .nav-dropdown:not(.defense-dropdown)
-.dropdown-categories li > a,
-
-.nav-dropdown
-.consumer-col li > a {
+.dropdown-categories li > a {
 
     width: 100%;
 
@@ -2457,40 +2334,24 @@ body.mobile-menu-open .scroll-to-top {
 .nav-dropdown:not(.defense-dropdown)
 .dropdown-categories li > a,
 
-.nav-dropdown
-.consumer-col li > a,
-
 .nav-dropdown:not(.defense-dropdown)
-.dropdown-categories li > a:visited,
-
-.nav-dropdown
-.consumer-col li > a:visited {
+.dropdown-categories li > a:visited {
 
     color: #000000;
 }
 
 
 .nav-dropdown:not(.defense-dropdown)
-.dropdown-categories li > a:hover,
-
-.nav-dropdown
-.consumer-col li > a:hover {
+.dropdown-categories li > a:hover {
 
     color: #808080;
 }
 
 
-.consumer-col li {
-    display: block;
-}
 
 
 .nav-dropdown:not(.defense-dropdown)
 .dropdown-categories
-li > a
-.list-icon,
-
-.consumer-col
 li > a
 .list-icon {
 
@@ -2510,10 +2371,7 @@ li > a
 @media (min-width: 1101px) {
 
     .nav-dropdown:not(.defense-dropdown)
-    .dropdown-categories li > a,
-
-    .nav-dropdown
-    .consumer-col li > a {
+    .dropdown-categories li > a {
 
         gap: 8px;
     }

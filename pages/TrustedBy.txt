@@ -102,62 +102,6 @@
             </div>
 
 
-            <div class="nav-item consumer-dropdown-item">
-                <a href="ConsumerProducts.html">Consumer Products</a>
-                    <div class="nav-dropdown consumer-dropdown">
-                        <!-- Column 1: Well Being -->
-                        <div class="consumer-col">
-                            <h4>WELL BEING</h4>
-                            <p>
-                                Power meets precision. Crafted carbon for speed and control. From the road to the court, TORO redefines performance.
-                            </p>
-                        </div>
-
-                        <!-- Column 2: Well Being Products -->
-                        <div class="consumer-col">
-                            <h4>PRODUCTS</h4>
-                                <ul>
-                                    <li>
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span class="toro">TORO</span> Vector
-                                    </li>
-                                    <li>
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span class="toro">TORO</span> Pulse
-                                    </li>
-                                    <li>
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span class="toro">TORO</span> Phantom
-                                    </li>
-                                    <li>
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span class="toro">TORO</span> Terra
-                                    </li>
-                                </ul>
-                        </div>
-
-                        <!-- Separator -->
-                        <div class="consumer-separator"></div>
-
-                        <!-- Column 3: Personal Care -->
-                        <div class="consumer-col">
-                            <h4>PERSONAL CARE</h4>
-                            <p>
-                                Products designed for personal care and everyday consumer use.
-                            </p>
-                        </div>
-
-                        <!-- Column 4: Personal Care Products -->
-                        <div class="consumer-col">
-                            <h4>PRODUCTS</h4>
-                            <ul>
-                                <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Azelane Facial Soap</li>
-                                <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Skincare Products</li>
-                                <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Wellness Products</li>
-                            </ul>
-                        </div>
-                    </div>
-            </div>
 
 
             <span class="nav-separator"></span>

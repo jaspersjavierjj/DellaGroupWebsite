@@ -162,6 +162,13 @@
            There is no fixed limit.
         ====================================================== */
 
+        // A thumbnail can become the main slide. Resolve one size for both roles.
+        function gallerySize(compact, full) {
+            const slot = document.querySelector(".engagement-article-gallery__large");
+            const width = slot?.clientWidth || document.documentElement.clientWidth;
+            return width * (window.devicePixelRatio || 1) <= 768 ? compact : full;
+        }
+
         const articleDatabase = {
 
 
@@ -360,52 +367,52 @@
             gallery: [
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/Army_Quartermaster.jpg"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/Army_Quartermaster-768.webp", "/assets/images/img/engagement/Office-of-the-Army/Army_Quartermaster.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Portable_AC_Generator_Equipment_Demonstration_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Portable_AC_Generator_Equipment_Demonstration_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Portable_AC_Generator_Equipment_Demonstration_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Defense_Capability_Showcase_Event_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Defense_Capability_Showcase_Event_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Defense_Capability_Showcase_Event_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Capability_Briefing_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Capability_Briefing_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Capability_Briefing_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Rapid_Deployment_Shelter_Inspection_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Rapid_Deployment_Shelter_Inspection_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Rapid_Deployment_Shelter_Inspection_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Industrial_System_Demonstration_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Industrial_System_Demonstration_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Industrial_System_Demonstration_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Hydraulic_Rescue_Tool_Demonstration_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Hydraulic_Rescue_Tool_Demonstration_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Hydraulic_Rescue_Tool_Demonstration_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shower_System_Demonstration_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shower_System_Demonstration_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shower_System_Demonstration_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shelter_System_Demonstration_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shelter_System_Demonstration_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Shelter_System_Demonstration_HD.webp")
                 ],
 
 
                 [
-                    "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Gear_Inspection_and_Evaluation_HD.webp"
+                    gallerySize("/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Gear_Inspection_and_Evaluation_HD-768.webp", "/assets/images/img/engagement/Office-of-the-Army/DELLAGROUP_Field_Gear_Inspection_and_Evaluation_HD.webp")
                 ]
 
             ],
@@ -491,7 +498,7 @@
                 gallery: [
 
                     [
-                        "/assets/images/img/engagement/Philippine_Army_Artillery.jpg"
+                        "/assets/images/img/engagement/Philippine_Army_Artillery.webp"
                     ]
 
                 ],
@@ -784,6 +791,10 @@
 
                     .trim();
 
+        }
+
+        for (const section of [articleTitle, articleBody, articleCaption, document.querySelector("title")]) {
+            if (section) window.dellaI18n?.applyContent(section);
         }
 
 

@@ -1,0 +1,9 @@
+# Rendering and input boundaries
+
+[Line inventory](RESOURCE_LOCATIONS.csv) covers the candidate text scan. Eight innerHTML assignments were classified. The assistant and language mount markup and search panel use controlled templates. The globe and article clear containers with empty strings. Search uses a fixed start state and escapes the query, counts and indexed result fields in its remaining templates. No application eval, Function constructor, document.write, outerHTML or insertAdjacentHTML hit appeared in that scan. This is a source-pattern review, not proof about every runtime path or external library.
+
+Plain chat messages use textContent. Article keys select local records. Article paragraphs are text nodes. The language engine maps strings to text and designated accessibility or label attributes. No reason to introduce a sanitizer was identified. Homepage contextmenu and dragstart listeners moved to common.js. WARCOM's duplicate registration was removed because cache.js registers /sw.js on load.
+
+Site search and the Engagement archive now limit input to 256 UTF-16 code units in markup and bound processing in JavaScript. The assistant keeps its 1,200-unit limit and explicitly rejects oversize programmatic submissions. Space-only requests return early. The only form in the reviewed interaction paths is the local FAQ handler. Contact uses telephone and email destinations. No owned inquiry API or account backend was present. Client limits do not replace server validation. Verify WordPress or external endpoints separately for CSRF, throttling, spam, TLS, data retention and safe error handling before enabling any form.
+
+security.js still provides best-effort browser warnings. Its navigation check now compares the browser-parsed scheme including data URLs. Error logging omits message, filename, promise reason and the rejected raw destination. It cannot enforce response headers. No developer-tool restrictions were added.

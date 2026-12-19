@@ -1,0 +1,12 @@
+.nav-dropdown .dropdown-categories li > a.nav-category-link {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-category-link .list-icon {
+    flex-shrink: 0;
+}

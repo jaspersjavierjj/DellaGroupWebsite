@@ -1,0 +1,134 @@
+.della-language {
+    --language-accent: #b1c486;
+    --language-line: #505d3d;
+    --language-hover: #282f21;
+    position: relative;
+    flex: none;
+    color: #fff;
+    font: 500 12px/1.4 "Geologica", sans-serif;
+}
+
+.della-language button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+    padding: 0;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.della-language button:focus-visible {
+    outline: 2px solid var(--language-accent);
+    outline-offset: -2px;
+}
+.della-language .language-trigger {
+    min-height: 40px;
+    padding-inline: 4px;
+}
+.della-language .language-trigger:hover, .della-language .language-trigger[aria-expanded="true"] {
+    color: var(--language-accent);
+}
+.language-trigger[aria-expanded="true"] .language-chevron { transform: rotate(180deg); }
+.language-list[hidden] { display: none; }
+.della-language .language-list {
+    background: #11140f;
+    color: #fff;
+    border: 1px solid var(--language-line);
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.language-list button {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px;
+    gap: 13px;
+    text-align: left;
+}
+.language-list button:hover, .language-list button:focus-visible { background: var(--language-hover); }
+.language-list button span:last-child, .language-code {
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: .05em;
+}
+.language-list button span:last-child { color: #b9beaf; }
+.language-list button::after {
+    content: "";
+    box-sizing: border-box;
+    width: 6px;
+    height: 11px;
+    border: solid transparent;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+.language-list button[aria-pressed="true"]::after { border-color: var(--language-accent); }
+.nav-actions .language-name { display: none; }
+.nav-actions .della-language { align-self: stretch; display: flex; align-items: center; }
+.nav-actions .language-list {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    right: 0;
+    width: 194px;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+}
+@media (min-width: 1101px) {
+    .navbar .nav-actions { gap: clamp(12px, 1.25vw, 24px); }
+    .mobile-menu-panel .della-language { display: none; }
+}
+@media (max-width: 1100px) {
+    .nav-actions .della-language { display: none; }
+    .mobile-menu-panel:has(.della-language) {
+        /* Respect the visible viewport when mobile browser controls are expanded. */
+        bottom: 0;
+        height: auto;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+    }
+    .mobile-menu-panel .della-language {
+        min-width: 0;
+        flex-shrink: 0;
+        width: 100%;
+        border-top: 1px solid #414639;
+        padding-top: 12px;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .mobile-menu-panel .language-trigger {
+        width: 100%;
+        min-height: 48px;
+        gap: 12px;
+        padding-inline: 0;
+        font-size: 18px;
+    }
+    .mobile-menu-panel .language-code { font-size: 14px; }
+    .mobile-menu-panel .language-list { margin-top: 6px; font-size: 16px; }
+    .mobile-menu-panel .language-list button { min-height: 48px; }
+}
+/* Allow longer labels and descriptions to wrap inside existing menus and cards. */
+html:not([lang="en"]) :is(h1,h2,h3,h4,.dropdown-categories a,.footer-links a,.help-options button)[data-i18n] {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+@media (min-width: 1101px) {
+    html:not([lang="en"]) .navbar .nav-dropdown {
+        max-height: calc(100dvh - 86px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    html:not([lang="en"]) .navbar .nav-menu {
+        column-gap: clamp(12px, 1.6vw, 30px);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .language-chevron { transition: transform .15s ease; }
+    .language-list:not([hidden]) { animation: language-enter .13s ease-out; }
+    @keyframes language-enter { from { opacity: 0; transform: translateY(-3px); } }
+}

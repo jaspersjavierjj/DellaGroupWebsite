@@ -1,0 +1,36 @@
+.mobile-menu-panel .mobile-company {
+    flex: none;
+}
+
+.mobile-company summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    font: 500 22px "Geologica", sans-serif;
+}
+
+.mobile-company summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-company summary::after {
+    content: "+";
+}
+
+.mobile-company[open] summary::after {
+    content: "−";
+}
+
+.mobile-menu-panel .mobile-company a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-left: 18px;
+    font-size: 18px;
+}
+
+.mobile-company a:first-of-type {
+    margin-top: 10px;
+}

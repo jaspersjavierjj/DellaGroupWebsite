@@ -1,0 +1,4 @@
+# JavaScript
+19 package scripts including the unchanged worker. 18 compacted. Phase 3 total 598,448 bytes, current readable 599,816 and generated 412,075. Saved 186,373 bytes (31.1%). Summed individual gzip estimates at level 9 fell from 127,456 to 107,744 bytes. See CODE_INVENTORY.csv for order, scope, dependencies, usage and byte changes. TOP_20_BY_TYPE.csv includes development files.
+
+Search normalizes stable fields once per record. Assistant caches normalized fallback keywords. Translation indexing reuses dictionaries. Common navigation checks reduced motion. All use existing script boundaries. Avoided defer changes to globals and boot order. Removed redundant worker execution in the document. No worker or security logic changed.

@@ -8,7 +8,6 @@
 <!-- Geologica -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <!-- Material Icons -->
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
@@ -16,13 +15,21 @@
 <link rel="icon" type="image/webp" href="/assets/images/img/favicon.webp">
 
 <link href="/assets/css/meterx.css?v=20260827-reveal1" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/mobile-company.css">
+    <link rel="stylesheet" href="/assets/css/desktop-navigation.css">
+    <link rel="stylesheet" href="../assets/css/assistant.css">
+    <link rel="stylesheet" href="../assets/css/language.css">
+    <script defer src="../assets/js/language.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
 </head>
 <body>
-<div id="page-loader"></div>
+<div id="page-loader" aria-hidden="true"></div>
+    <script async src="../assets/js/page-loader.js"></script>
     <header class="navbar">
 
-        <a href="\index.html" class="nav-logo">
-            <img src="\assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo">
+        <a href="/index.html" class="nav-logo">
+            <img src="/assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo" data-i18n-alt="nav.dellaGroupLogo">
         </a>
         
         <nav class="nav-menu">
@@ -49,11 +56,11 @@
         -->
 
             <div class="nav-item">
-                <a href="Industrial.html"   class="nav-link-active">Industrial</a>
+                <a href="Industrial.html"   class="nav-link-active" data-i18n="nav.industrial">Industrial</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>INDUSTRIAL SOLUTION</h4>
-                        <p>
+                        <h4 data-i18n="nav.industrialSolution">INDUSTRIAL SOLUTION</h4>
+                        <p data-i18n="nav.providesEngineeredIndustrialEquipmentAndSystems">
                             Provides engineered industrial equipment and systems tailored for construction,
                             infrastructure, and facility environments. Our solutions from drilling systems
                             to parking and facility infrastructure are designed for durability, operational
@@ -62,42 +69,42 @@
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CATEGORIES</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
                             <li>
                                 <a href="/pages/Industrial.html#construction">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Construction Equipment &amp; Site Solutions</span>
+                                    <span data-i18n="nav.constructionEquipmentSiteSolutions">Construction Equipment &amp; Site Solutions</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Industrial.html#industrial-tools">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Drilling Tools &amp; Machinery</span>
+                                    <span data-i18n="nav.drillingToolsMachinery">Drilling Tools &amp; Machinery</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Geo.html">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Smart Lighting Infrastructure System</span>
+                                    <span data-i18n="nav.smartLightingInfrastructureSystem">Smart Lighting Infrastructure System</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Meterx.html">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Intelligent Utility Monitoring System</span>
+                                    <span data-i18n="nav.intelligentUtilityMonitoringSystem">Intelligent Utility Monitoring System</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Aquapure.html">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Water Purification Systems</span>
+                                    <span data-i18n="nav.waterPurificationSystems">Water Purification Systems</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Parking.html">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Automated Parking System</span>
+                                    <span data-i18n="nav.automatedParkingSystem">Automated Parking System</span>
                                 </a>
                             </li>
                         </ul>
@@ -106,53 +113,53 @@
             </div>
 
             <div class="nav-item">
-                <a href="Healthcare.html">Healthcare</a>
+                <a href="Healthcare.html" data-i18n="nav.healthcare">Healthcare</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>HEALTHCARE SOLUTION</h4>
-                        <p>
+                        <h4 data-i18n="nav.healthcareSolution">HEALTHCARE SOLUTION</h4>
+                        <p data-i18n="nav.supportsHealthcareInstitutionsAndEmergencyResponse">
                             Supports healthcare institutions and emergency response operations through reliable medical equipment,
                             clinical training systems, and field deployment solutions.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CATEGORIES</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
                             <li>
                                 <a href="/pages/Healthcare.html#training-simulation">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Medical Training &amp; Simulations</span>
+                                    <span data-i18n="nav.medicalTrainingSimulations">Medical Training &amp; Simulations</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Healthcare.html#mobility-equipment">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Patient Care &amp; Mobility</span>
+                                    <span data-i18n="nav.patientCareMobility">Patient Care &amp; Mobility</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Healthcare.html#emergency-field-gear">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Emergency Medical Solutions</span>
+                                    <span data-i18n="nav.emergencyMedicalSolutions">Emergency Medical Solutions</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Healthcare.html#diagnostic-tools">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Medical Instruments &amp; Diagnosis</span>
+                                    <span data-i18n="nav.medicalInstrumentsDiagnosis">Medical Instruments &amp; Diagnosis</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Healthcare.html#safety-equipment">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Safety &amp; Protective Equipment</span>
+                                    <span data-i18n="nav.safetyProtectiveEquipment">Safety &amp; Protective Equipment</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Healthcare.html#water-sanitation-system">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Water &amp; Sanitation Systems</span>
+                                    <span data-i18n="nav.waterSanitationSystems">Water &amp; Sanitation Systems</span>
                                 </a>
                             </li>
                         </ul>
@@ -161,34 +168,34 @@
             </div>
 
             <div class="nav-item">
-                <a href="Infrastructure.html">Infrastructure</a>
+                <a href="Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>INFRASTRUCTURE SOLUTION</h4>
-                        <p>
+                        <h4 data-i18n="nav.infrastructureSolution">INFRASTRUCTURE SOLUTION</h4>
+                        <p data-i18n="nav.productsSupportingTransportationPublicSafetyFacilities">
                             Products supporting transportation, public safety, facilities management, and field operations.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CATEGORIES</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
                             <li>
                                 <a href="/pages/Infrastructure.html#smart-mobility">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Traffic &amp; Parking Management Systems</span>
+                                    <span data-i18n="nav.trafficParkingManagementSystems">Traffic &amp; Parking Management Systems</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Infrastructure.html#road-safety">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Road Safety &amp; Infrastructure Products</span>
+                                    <span data-i18n="nav.roadSafetyInfrastructureProducts">Road Safety &amp; Infrastructure Products</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="/pages/Infrastructure.html#field-deployment">
                                     <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                    <span>Event &amp; Field Deployment Gear</span>
+                                    <span data-i18n="nav.eventFieldDeploymentGear">Event &amp; Field Deployment Gear</span>
                                 </a>
                             </li>
                         </ul>
@@ -196,91 +203,6 @@
                 </div>
             </div>
 
-            <div class="nav-item consumer-dropdown-item">
-                <a href="ConsumerProducts.html">Consumer Products</a>
-                    <div class="nav-dropdown consumer-dropdown">
-                        <!-- Column 1: Well Being -->
-                        <div class="consumer-col">
-                            <h4>WELL BEING</h4>
-                            <p>
-                                Power meets precision. Crafted carbon for speed and control. From the road to the court, TORO redefines performance.
-                            </p>
-                        </div>
-
-                        <!-- Column 2: Well Being Products -->
-                        <div class="consumer-col">
-                            <h4>PRODUCTS</h4>
-                                <ul>
-                                    <li>
-                                        <a href="https://toro-works.com/">
-                                            <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                            <span><span class="toro">TORO</span> Vector</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://toro-works.com/">
-                                            <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                            <span><span class="toro">TORO</span> Pulse</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://toro-works.com/">
-                                            <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                            <span><span class="toro">TORO</span> Phantom</span>
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a href="https://toro-works.com/">
-                                            <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                            <span><span class="toro">TORO</span> Terra</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                        </div>
-
-                        <!-- Separator -->
-                        <div class="consumer-separator"></div>
-
-                        <!-- Column 3: Personal Care -->
-                        <div class="consumer-col">
-                            <h4>PERSONAL CARE</h4>
-                            <p>
-                                Products designed for personal care and everyday consumer use.
-                            </p>
-                        </div>
-
-                        <!-- Column 4: Personal Care Products -->
-                        <div class="consumer-col">
-                            <h4>PRODUCTS</h4>
-                            <ul>
-                                <li>
-                                    <a href="/pages/ConsumerProducts.html">
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span>Azelane Facial Soap</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="/pages/ConsumerProducts.html">
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span>Skincare Products</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="/pages/ConsumerProducts.html">
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span>Wellness Products</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="/pages/ConsumerProducts.html">
-                                        <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
-                                        <span>Professional Apparel</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-            </div>
 
                 
 
@@ -291,43 +213,43 @@
 
                 <div class="nav-dropdown defense-dropdown">
                     <div class="dropdown-info">
-                        <h4>SYSTEM ARCHITECTURE</h4>
-                        <p>
+                        <h4 data-i18n="nav.systemArchitecture">SYSTEM ARCHITECTURE</h4>
+                        <p data-i18n="nav.weDevelopSurvivableSustainmentSystemsDesigned">
                             We develop survivable sustainment systems designed to address operational gaps exposed by modern warfare.
                             Our focus is the integration of sustainment capability with survivability principles.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>LAYERS</h4>
+                        <h4 data-i18n="nav.layers">LAYERS</h4>
                         <ul>
                             <li>
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                <a href="/pages/Tier1.html">TIER 1</a>
+                                <a href="/pages/Tier1.html" data-i18n="nav.tier1">TIER 1</a>
                             </li>
                             <li>
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                <a href="/pages/Tier2.html">TIER 2</a>
+                                <a href="/pages/Tier2.html" data-i18n="nav.tier2">TIER 2</a>
                             </li>
                             <li>
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                <a href="/pages/Tier3.html">TIER 3</a>
+                                <a href="/pages/Tier3.html" data-i18n="nav.tier3">TIER 3</a>
                             </li>
                             <li>
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                <a href="/pages/SupportEquipment.html">SUPPORT EQUIPMENT</a>
+                                <a href="/pages/SupportEquipment.html" data-i18n="nav.supportEquipment">SUPPORT EQUIPMENT</a>
                             </li>
                         </ul>
                     </div>
@@ -336,14 +258,14 @@
         </nav>
 
         <div class="nav-actions">
-            <a href="#" class="search-link">
+            <a href="#" class="search-link" data-i18n="nav.search">
                 Search
                 <span class="material-icons">search</span>
             </a>
 
             <div class="nav-item company-item">
 
-                <a href="/pages/About.html" class="company-link">
+                <a href="/pages/About.html" class="company-link" data-i18n="nav.company">
                     Company
                     <span class="company-icon">
                         <span class="icon-plus">+</span>
@@ -356,15 +278,15 @@
 
                     <!-- LEFT INFO -->
                 <div class="dropdown-info">
-                    <h4>COMPANY</h4>
-                    <p>
+                    <h4 data-i18n="nav.companyAlt">COMPANY</h4>
+                    <p data-i18n="nav.learnMoreAboutDellaGroupOur">
                         Learn more about Della Group, our operating divisions, leadership,
                         projects, and long-term development direction.
                     </p>
 
                     <!-- NEW SOCIAL SECTION -->
                     <div class="company-social">
-                        <h4>SOCIAL</h4>
+                        <h4 data-i18n="nav.social">SOCIAL</h4>
                         <p class="ig">IG</p>
                     </div>
                 </div>
@@ -374,10 +296,10 @@
 
                     <!-- COLUMN 1 -->
                 <div class="company-col">
-                    <h4>LEARN MORE</h4>
+                    <h4 data-i18n="nav.learnMore">LEARN MORE</h4>
                     <ul>
                         <li>
-                            <a href="/pages/Contact.html">
+                            <a href="/pages/Contact.html" data-i18n="nav.contactUs">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -387,7 +309,7 @@
                         </li>
 
                         <li>
-                            <a href="/pages/About.html">
+                            <a href="/pages/About.html" data-i18n="nav.aboutUs">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -397,7 +319,7 @@
                         </li>
 
                         <li>
-                            <a href="/pages/About.html">
+                            <a href="/pages/About.html" data-i18n="nav.mission">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -407,7 +329,7 @@
                         </li>
 
                         <li>
-                            <a href="/pages/About.html">
+                            <a href="/pages/About.html" data-i18n="nav.vision">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -420,10 +342,10 @@
 
                 <!-- COLUMN 2 -->
                 <div class="company-col">
-                    <h4>EXPLORE</h4>
+                    <h4 data-i18n="nav.explore">EXPLORE</h4>
                     <ul>
                         <li>
-                            <a href="/pages/Engagement.html">
+                            <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -433,7 +355,7 @@
                         </li>
 
                         <li>
-                            <a href="/pages/FutureProjects.html">
+                            <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -443,7 +365,7 @@
                         </li>
 
                         <li>
-                            <a href="/pages/TrustedBy.html">
+                            <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">
                                 <span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
@@ -461,20 +383,25 @@
             </div>
         </div>
 
-        <button class="mobile-menu-btn" aria-label="Open menu">
+        <button class="mobile-menu-btn" aria-label="Open menu" data-i18n-aria-label="nav.openMenu">
             <span class="material-icons">menu</span>
         </button>
 
     </header>
-<nav aria-label="Mobile navigation" class="mobile-menu-panel">
-<a class="mobile-menu-link-search" href="#">Search</a>
-<a aria-current="page" href="Industrial.html">Industrial</a>
-<a href="Healthcare.html">Healthcare</a>
-<a href="Infrastructure.html">Infrastructure</a>
-<a href="ConsumerProducts.html">Consumer Products</a>
+<nav aria-label="Mobile navigation" class="mobile-menu-panel" data-i18n-aria-label="nav.mobile">
+<a class="mobile-menu-link-search" href="#" data-i18n="nav.search">Search</a>
+<a aria-current="page" href="Industrial.html" data-i18n="nav.industrial">Industrial</a>
+<a href="Healthcare.html" data-i18n="nav.healthcare">Healthcare</a>
+<a href="Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
 <a href="Defense.html">DELLA DEFENSE</a>
-<a href="About.html">Company</a>
-<a href="Contact.html">Contact Us</a>
+<details class="mobile-company">
+    <summary data-i18n="nav.company">Company</summary>
+    <a href="/pages/About.html" data-i18n="nav.aboutPage">About</a>
+    <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">Strategic Engagement</a>
+    <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">Future Projects</a>
+    <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">Trusted By</a>
+</details>
+<a href="Contact.html" data-i18n="nav.contactUs">Contact Us</a>
 </nav>
 <div class="page-content">
 <!-- HERO SECTION -->
@@ -489,11 +416,11 @@
 
             <div class="meterx-intro__details">
                 <div class="meterx-intro__classification">
-                    <p class="meterx-intro__eyebrow">AGE OF INNOVATION</p>
-                    <p class="meterx-intro__category">DIGITAL DATA</p>
+                    <p class="meterx-intro__eyebrow" data-i18n="meterx.ageOfInnovation">AGE OF INNOVATION</p>
+                    <p class="meterx-intro__category" data-i18n="meterx.digitalData">DIGITAL DATA</p>
                 </div>
 
-                <p class="meterx-intro__description">
+                <p class="meterx-intro__description" data-i18n="meterx.theMeterxDeviceARetrofitAttachment">
                     The MeterX device, a retrofit attachment for existing meters, is programmable
                     on a monthly basis to capture an image, convert it to digital data in real time,
                     and seamlessly transmit it to a secure cloud server for an automated billing system,
@@ -503,27 +430,27 @@
         </div>
     </section>
 
-    <section class="meterx-visual" aria-label="MeterX product image">
+    <section class="meterx-visual" aria-label="MeterX product image" data-i18n-aria-label="meterx.meterxProductImage">
         <div class="meterx-visual__frame scroll-reveal reveal-scale">
             <img
                 class="meterx-visual__image"
                 src="/assets/images/img/product/FrontMeterX.webp"
                 alt="MeterX retrofit wireless utility monitoring device"
-            >
+             data-i18n-alt="meterx.meterxRetrofitWirelessUtilityMonitoringDevice">
         </div>
     </section>
 
     <section class="meterx-capabilities" aria-labelledby="meterx-capabilities-title">
         <div class="meterx-capabilities__header scroll-reveal reveal-up">
-            <p class="meterx-capabilities__index">02 / SYSTEM CAPABILITIES</p>
+            <p class="meterx-capabilities__index" data-i18n="meterx.02SystemCapabilities">02 / SYSTEM CAPABILITIES</p>
 
             <div class="meterx-capabilities__heading">
-                <h2 id="meterx-capabilities-title">
+                <h2 id="meterx-capabilities-title" data-i18n="meterx.meterxRetrofit;meterx.wirelessConnected">
                     METERX RETROFIT<br>
                     WIRELESS CONNECTED
                 </h2>
 
-                <p>
+                <p data-i18n="meterx.simplestWayToManageElectricityAnd">
                     Simplest way to manage electricity and power consumption
                     through direct and automated data transfer.
                 </p>
@@ -532,19 +459,19 @@
 
         <div class="meterx-capabilities__layout">
             <aside class="meterx-capabilities__summary scroll-reveal reveal-left" style="--reveal-delay: 60ms;">
-                <p class="meterx-capabilities__summary-label">CONNECTED UTILITY INTELLIGENCE</p>
+                <p class="meterx-capabilities__summary-label" data-i18n="meterx.connectedUtilityIntelligence">CONNECTED UTILITY INTELLIGENCE</p>
 
-                <p class="meterx-capabilities__summary-text">
+                <p class="meterx-capabilities__summary-text" data-i18n="meterx.meterxAddsAProgrammableDigitalIntelligence">
                     MeterX adds a programmable digital intelligence layer to existing
                     analog or digital electricity meters without replacing the installed meter.
                 </p>
 
-                <div class="meterx-capabilities__signals" aria-label="MeterX supported connectivity">
+                <div class="meterx-capabilities__signals" aria-label="MeterX supported connectivity" data-i18n-aria-label="meterx.meterxSupportedConnectivity">
                     <span>GSM</span>
                     <span>LoRa</span>
                     <span>5G NB-IoT</span>
                     <span>Wi-Fi</span>
-                    <span>Cloud</span>
+                    <span data-i18n="meterx.cloud">Cloud</span>
                 </div>
             </aside>
 
@@ -552,8 +479,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 0ms;">
                     <span class="meterx-capability__number">01</span>
                     <div>
-                        <h3>Direct Meter-to-Provider Transfer</h3>
-                        <p>
+                        <h3 data-i18n="meterx.directMeterToProviderTransfer">Direct Meter-to-Provider Transfer</h3>
+                        <p data-i18n="meterx.transfersElectricityMeterDataDirectlyTo">
                             Transfers electricity-meter data directly to the service provider,
                             reducing manual collection, transportation, and encoding requirements.
                         </p>
@@ -563,8 +490,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 80ms;">
                     <span class="meterx-capability__number">02</span>
                     <div>
-                        <h3>GSM Module Connectivity</h3>
-                        <p>
+                        <h3 data-i18n="meterx.gsmModuleConnectivity">GSM Module Connectivity</h3>
+                        <p data-i18n="meterx.usesAGsmModuleToTransmit">
                             Uses a GSM module to transmit captured meter readings and digital records
                             securely to the cloud for automated billing and monitoring.
                         </p>
@@ -574,8 +501,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 160ms;">
                     <span class="meterx-capability__number">03</span>
                     <div>
-                        <h3>LoRa and 5G NB-IoT Ready</h3>
-                        <p>
+                        <h3 data-i18n="meterx.loraAnd5gNbIotReady">LoRa and 5G NB-IoT Ready</h3>
+                        <p data-i18n="meterx.designedToSupportFutureLoraAnd">
                             Designed to support future LoRa and direct 5G NB-IoT connectivity
                             for broader coverage, including remote and hard-to-reach locations.
                         </p>
@@ -585,8 +512,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 240ms;">
                     <span class="meterx-capability__number">04</span>
                     <div>
-                        <h3>Unlimited Device Scalability</h3>
-                        <p>
+                        <h3 data-i18n="meterx.unlimitedDeviceScalability">Unlimited Device Scalability</h3>
+                        <p data-i18n="meterx.supportsAnUnlimitedNumberOfConnected">
                             Supports an unlimited number of connected MeterX devices,
                             giving utilities and industries broader access across multiple sites.
                         </p>
@@ -596,8 +523,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 320ms;">
                     <span class="meterx-capability__number">05</span>
                     <div>
-                        <h3>Wi-Fi Connection</h3>
-                        <p>
+                        <h3 data-i18n="meterx.wiFiConnection">Wi-Fi Connection</h3>
+                        <p data-i18n="meterx.canAlsoConnectThroughWiFi">
                             Can also connect through Wi-Fi for local configuration,
                             data access, system management, and maintenance support.
                         </p>
@@ -607,8 +534,8 @@
                 <article class="meterx-capability scroll-reveal reveal-up" style="--reveal-delay: 400ms;">
                     <span class="meterx-capability__number">06</span>
                     <div>
-                        <h3>Built-In Monitoring and Alerts</h3>
-                        <p>
+                        <h3 data-i18n="meterx.builtInMonitoringAndAlerts">Built-In Monitoring and Alerts</h3>
+                        <p data-i18n="meterx.recordsOnFixedOrRemotelyAdjusted">
                             Records on fixed or remotely adjusted schedules, monitors meter temperature,
                             reboots after system faults, and sends alerts for tampering, movement,
                             weak batteries, and maintenance requirements.
@@ -618,11 +545,11 @@
             </div>
         </div>
 
-        <div class="meterx-benefits" aria-label="MeterX operational benefits">
+        <div class="meterx-benefits" aria-label="MeterX operational benefits" data-i18n-aria-label="meterx.meterxOperationalBenefits">
             <article class="scroll-reveal reveal-up" style="--reveal-delay: 0ms;">
                 <span>01</span>
-                <h3>Verified Digital Records</h3>
-                <p>
+                <h3 data-i18n="meterx.verifiedDigitalRecords">Verified Digital Records</h3>
+                <p data-i18n="meterx.pictureReferencesWithDateAndTime">
                     Picture references with date and time stamps reduce disputes
                     and remove manual reading errors.
                 </p>
@@ -630,8 +557,8 @@
 
             <article class="scroll-reveal reveal-up" style="--reveal-delay: 120ms;">
                 <span>02</span>
-                <h3>Automated Billing Workflow</h3>
-                <p>
+                <h3 data-i18n="meterx.automatedBillingWorkflow">Automated Billing Workflow</h3>
+                <p data-i18n="meterx.monthlySchedulesAndCloudUploadsImprove">
                     Monthly schedules and cloud uploads improve billing speed,
                     consistency, and operational efficiency.
                 </p>
@@ -639,8 +566,8 @@
 
             <article class="scroll-reveal reveal-up" style="--reveal-delay: 240ms;">
                 <span>03</span>
-                <h3>Remote Service Visibility</h3>
-                <p>
+                <h3 data-i18n="meterx.remoteServiceVisibility">Remote Service Visibility</h3>
+                <p data-i18n="meterx.onlineLocationDataAutomatedAlertsAnd">
                     Online location data, automated alerts, and remote access
                     reduce delays in servicing distributed meters.
                 </p>
@@ -649,19 +576,10 @@
     </section>
 </main><footer class="footer">
 <div class="footer-left scroll-reveal reveal-up">
-<img alt="Della Group Logo" class="footer-logo" src="/assets/images/logo/DellaGroupLight.webp"/>
+<img alt="Della Group Logo" class="footer-logo" src="/assets/images/logo/DellaGroupLight.webp" data-i18n-alt="nav.dellaGroupLogo"/>
 <div class="footer-addresses">
 <div class="footer-address">
-<h4>MAIN OFFICE</h4>
-<p>
-                                Aston Two, Serendra Bldg., 26th<br/>
-                                Ave, Fort Bonifacio, Taguig City,<br/>
-                                Philippines
-                            </p>
-</div>
-<div class="footer-line"></div>
-<div class="footer-address">
-<h4>BRANCH OFFICE</h4>
+<h4 data-i18n="footer.headquarters">HEADQUARTERS</h4>
 <p>
                                 1st Floor Vista Mall Santa Rosa-Tagaytay Road<br>
                                 Don Jose, City of Santa Rosa, Laguna, 4026
@@ -672,31 +590,31 @@
 <div class="footer-columns scroll-reveal reveal-up" style="--reveal-delay: 120ms;">
 <div class="footer-col">
 <button aria-expanded="false" class="footer-toggle" type="button">
-<span>COMPANY</span><span class="footer-icon">+</span>
+<span data-i18n="nav.companyAlt">COMPANY</span><span class="footer-icon">+</span>
 </button>
 <div class="footer-links">
-<a href="About.html">Mission</a>
-<a href="About.html">Vision</a>
-<a href="About.html">About Us</a>
-<a href="TrustedBy.html">Trusted By</a>
+<a href="About.html" data-i18n="nav.mission">Mission</a>
+<a href="About.html" data-i18n="nav.vision">Vision</a>
+<a href="About.html" data-i18n="nav.aboutUs">About Us</a>
+<a href="TrustedBy.html" data-i18n="nav.trustedBy">Trusted By</a>
 </div>
 </div>
 <div class="footer-col">
 <button aria-expanded="false" class="footer-toggle" type="button">
-<span>OUR SERVICES</span><span class="footer-icon">+</span>
+<span data-i18n="footer.ourServices">OUR SERVICES</span><span class="footer-icon">+</span>
 </button>
 <div class="footer-links">
-<a href="Defense.html">Defense</a>
-<a href="Industrial.html">Industrial</a>
-<a href="Infrastructure.html">Infrastructure</a>
-<a href="Healthcare.html">Medical</a>
-<a href="Industrial.html">Supply Chain</a>
-<a href="Aquapure.html">Water Treatment</a>
+<a href="Defense.html" data-i18n="footer.defense">Defense</a>
+<a href="Industrial.html" data-i18n="nav.industrial">Industrial</a>
+<a href="Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
+<a href="Healthcare.html" data-i18n="footer.medical">Medical</a>
+<a href="Industrial.html" data-i18n="footer.supplyChain">Supply Chain</a>
+<a href="Aquapure.html" data-i18n="footer.waterTreatment">Water Treatment</a>
 </div>
 </div>
 <div class="footer-col">
 <button aria-expanded="false" class="footer-toggle" type="button">
-<span>CONTACT US</span><span class="footer-icon">+</span>
+<span data-i18n="footer.contactUs">CONTACT US</span><span class="footer-icon">+</span>
 </button>
 <div class="footer-links">
 <a href="mailto:mrk@della-group.com">mrk@della-group.com</a>
@@ -707,18 +625,21 @@
 </footer>
 </div>
 <!-- SCROLL TO TOP BUTTON -->
-<button aria-label="Scroll back to the top" class="scroll-to-top" title="Back to top" type="button">
+<button aria-label="Scroll back to the top" class="scroll-to-top" title="Back to top" type="button" data-i18n-aria-label="footer.scrollBackToTheTop" data-i18n-title="footer.backToTop">
 <span aria-hidden="true" class="material-icons">
                 keyboard_arrow_up
 </span>
 </button>
 
 <script src="/assets/js/common.js"></script>
-<script src="/assets/js/index.js?v=20260827-reveal2"></script>
+<script src="/assets/js/index.js?v=20261217-language1"></script>
 <script src="/assets/js/search.js"></script>
 <script src="/assets/js/security.js"></script>
 <script src="/assets/js/cache.js"></script>
-<script src="/sw.js"></script>
 
+    <script src="../assets/js/assistant-replies.js"></script>
+    <script src="../assets/js/website-knowledge.js"></script>
+    <script src="../assets/js/website-search.js"></script>
+    <script src="../assets/js/assistant.js"></script>
 </body>
 </html>

@@ -25,11 +25,19 @@
     <link
         rel="stylesheet"
         href="/assets/css/healthcare.css?v=20260827-reveal2">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/mobile-company.css">
+    <link rel="stylesheet" href="/assets/css/desktop-navigation.css">
+    <link rel="stylesheet" href="../assets/css/assistant.css">
+    <link rel="stylesheet" href="../assets/css/language.css">
+    <script defer src="../assets/js/language.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
 </head>
 
 <body>
 
-    <div id="page-loader"></div>
+    <div id="page-loader" aria-hidden="true"></div>
+    <script async src="../assets/js/page-loader.js"></script>
 
 
     <!-- =========================================================
@@ -42,7 +50,7 @@
 
             <img
                 src="/assets/images/logo/DellaGroupDark.webp"
-                alt="Della Group Logo">
+                alt="Della Group Logo" data-i18n-alt="nav.dellaGroupLogo">
 
         </a>
 
@@ -56,7 +64,7 @@
 
             <div class="nav-item">
 
-                <a href="Industrial.html">
+                <a href="Industrial.html" data-i18n="nav.industrial">
                     Industrial
                 </a>
 
@@ -65,11 +73,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.industrialSolution">
                             INDUSTRIAL SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.providesEngineeredIndustrialEquipmentAndSystems">
                             Provides engineered industrial equipment and systems tailored for construction,
                             infrastructure, and facility environments. Our solutions from drilling systems
                             to parking and facility infrastructure are designed for durability, operational
@@ -81,7 +89,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -96,7 +104,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.constructionEquipmentSiteSolutions">
                                         Construction Equipment &amp; Site Solutions
                                     </span>
 
@@ -114,7 +122,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.drillingToolsMachinery">
                                         Drilling Tools &amp; Machinery
                                     </span>
 
@@ -132,7 +140,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.smartLightingInfrastructureSystem">
                                         Smart Lighting Infrastructure System
                                     </span>
 
@@ -150,7 +158,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.intelligentUtilityMonitoringSystem">
                                         Intelligent Utility Monitoring System
                                     </span>
 
@@ -168,7 +176,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.waterPurificationSystems">
                                         Water Purification Systems
                                     </span>
 
@@ -186,7 +194,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.automatedParkingSystem">
                                         Automated Parking System
                                     </span>
 
@@ -211,7 +219,7 @@
 
                 <a
                     href="Healthcare.html"
-                    class="nav-link-active">
+                    class="nav-link-active" data-i18n="nav.healthcare">
 
                     Healthcare
 
@@ -222,11 +230,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.healthcareSolution">
                             HEALTHCARE SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.supportsHealthcareInstitutionsAndEmergencyResponse">
                             Supports healthcare institutions and emergency response operations through reliable medical equipment,
                             clinical training systems, and field deployment solutions.
                         </p>
@@ -236,7 +244,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -251,7 +259,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.medicalTrainingSimulations">
                                         Medical Training &amp; Simulations
                                     </span>
 
@@ -269,7 +277,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.patientCareMobility">
                                         Patient Care &amp; Mobility
                                     </span>
 
@@ -287,7 +295,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.emergencyMedicalSolutions">
                                         Emergency Medical Solutions
                                     </span>
 
@@ -305,7 +313,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.medicalInstrumentsDiagnosis">
                                         Medical Instruments &amp; Diagnosis
                                     </span>
 
@@ -323,7 +331,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.safetyProtectiveEquipment">
                                         Safety &amp; Protective Equipment
                                     </span>
 
@@ -341,7 +349,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.waterSanitationSystems">
                                         Water &amp; Sanitation Systems
                                     </span>
 
@@ -364,7 +372,7 @@
 
             <div class="nav-item">
 
-                <a href="Infrastructure.html">
+                <a href="Infrastructure.html" data-i18n="nav.infrastructure">
                     Infrastructure
                 </a>
 
@@ -373,11 +381,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.infrastructureSolution">
                             INFRASTRUCTURE SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.productsSupportingTransportationPublicSafetyFacilities">
                             Products supporting transportation, public safety,
                             facilities management, and field operations.
                         </p>
@@ -387,7 +395,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -402,7 +410,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.trafficParkingManagementSystems">
                                         Traffic &amp; Parking Management Systems
                                     </span>
 
@@ -420,7 +428,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.roadSafetyInfrastructureProducts">
                                         Road Safety &amp; Infrastructure Products
                                     </span>
 
@@ -438,7 +446,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.eventFieldDeploymentGear">
                                         Event &amp; Field Deployment Gear
                                     </span>
 
@@ -455,223 +463,7 @@
             </div>
 
 
-            <!-- =====================================================
-                 CONSUMER PRODUCTS
-            ====================================================== -->
 
-            <div class="nav-item consumer-dropdown-item">
-
-                <a href="/pages/ConsumerProducts.html">
-                    Consumer Products
-                </a>
-
-
-                <div class="nav-dropdown consumer-dropdown">
-
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            WELL BEING
-                        </h4>
-
-                        <p>
-                            Power meets precision. Crafted carbon for speed and control.
-                            From the road to the court, TORO redefines performance.
-                        </p>
-
-                    </div>
-
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PRODUCTS
-                        </h4>
-
-                        <ul>
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">TORO</span>
-                                        Vector
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">TORO</span>
-                                        Pulse
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">TORO</span>
-                                        Phantom
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">TORO</span>
-                                        Terra
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-
-                    <div class="consumer-separator"></div>
-
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PERSONAL CARE
-                        </h4>
-
-                        <p>
-                            Products designed for personal care and everyday consumer use.
-                        </p>
-
-                    </div>
-
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PRODUCTS
-                        </h4>
-
-                        <ul>
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Azelane Facial Soap
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Skincare Products
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Wellness Products
-                                    </span>
-
-                                </a>
-
-                            </li>
-                            
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Professional Apparel
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                </div>
-
-            </div>
 
 
             <span class="nav-separator"></span>
@@ -702,11 +494,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.systemArchitecture">
                             SYSTEM ARCHITECTURE
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.weDevelopSurvivableSustainmentSystemsDesigned">
                             We develop survivable sustainment systems designed to address operational gaps exposed by modern warfare.
                             Our focus is the integration of sustainment capability with survivability principles.
                         </p>
@@ -716,7 +508,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.layers">
                             LAYERS
                         </h4>
 
@@ -729,7 +521,7 @@
                                     <span class="icon-minus">−</span>
                                 </span>
 
-                                <a href="Tier1.html">
+                                <a href="Tier1.html" data-i18n="nav.tier1">
                                     TIER 1
                                 </a>
 
@@ -743,7 +535,7 @@
                                     <span class="icon-minus">−</span>
                                 </span>
 
-                                <a href="Tier2.html">
+                                <a href="Tier2.html" data-i18n="nav.tier2">
                                     TIER 2
                                 </a>
 
@@ -757,7 +549,7 @@
                                     <span class="icon-minus">−</span>
                                 </span>
 
-                                <a href="Tier3.html">
+                                <a href="Tier3.html" data-i18n="nav.tier3">
                                     TIER 3
                                 </a>
 
@@ -771,7 +563,7 @@
                                     <span class="icon-minus">−</span>
                                 </span>
 
-                                <a href="SupportEquipment.html">
+                                <a href="SupportEquipment.html" data-i18n="nav.supportEquipment">
                                     SUPPORT EQUIPMENT
                                 </a>
 
@@ -796,7 +588,7 @@
 
             <a
                 href="#"
-                class="search-link">
+                class="search-link" data-i18n="nav.search">
 
                 Search
 
@@ -811,7 +603,7 @@
 
                 <a
                     href="About.html"
-                    class="company-link">
+                    class="company-link" data-i18n="nav.company">
 
                     Company
 
@@ -828,11 +620,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.companyAlt">
                             COMPANY
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.learnMoreAboutDellaGroupOur">
                             Learn more about Della Group, our operating divisions,
                             leadership, projects, and long-term development direction.
                         </p>
@@ -840,7 +632,7 @@
 
                         <div class="company-social">
 
-                            <h4>
+                            <h4 data-i18n="nav.social">
                                 SOCIAL
                             </h4>
 
@@ -858,7 +650,7 @@
 
                         <div class="company-col">
 
-                            <h4>
+                            <h4 data-i18n="nav.learnMore">
                                 LEARN MORE
                             </h4>
 
@@ -866,7 +658,7 @@
 
                                 <li>
 
-                                    <a href="Contact.html">
+                                    <a href="Contact.html" data-i18n="nav.contactUs">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -882,7 +674,7 @@
 
                                 <li>
 
-                                    <a href="About.html">
+                                    <a href="About.html" data-i18n="nav.aboutUs">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -898,7 +690,7 @@
 
                                 <li>
 
-                                    <a href="About.html">
+                                    <a href="About.html" data-i18n="nav.mission">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -914,7 +706,7 @@
 
                                 <li>
 
-                                    <a href="About.html">
+                                    <a href="About.html" data-i18n="nav.vision">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -934,7 +726,7 @@
 
                         <div class="company-col">
 
-                            <h4>
+                            <h4 data-i18n="nav.explore">
                                 EXPLORE
                             </h4>
 
@@ -942,7 +734,7 @@
 
                                 <li>
 
-                                    <a href="Engagement.html">
+                                    <a href="Engagement.html" data-i18n="nav.strategicEngagement">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -958,7 +750,7 @@
 
                                 <li>
 
-                                    <a href="FutureProjects.html">
+                                    <a href="FutureProjects.html" data-i18n="nav.futureProjects">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -974,7 +766,7 @@
 
                                 <li>
 
-                                    <a href="TrustedBy.html">
+                                    <a href="TrustedBy.html" data-i18n="nav.trustedBy">
 
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
@@ -1004,7 +796,7 @@
             class="mobile-menu-btn"
             type="button"
             aria-label="Open menu"
-            aria-expanded="false">
+            aria-expanded="false" data-i18n-aria-label="nav.openMenu">
 
             <span
                 class="material-icons"
@@ -1029,37 +821,38 @@
 
         <a
             href="#"
-            class="mobile-menu-link-search">
+            class="mobile-menu-link-search" data-i18n="nav.search">
             Search
         </a>
 
-        <a href="Industrial.html">
+        <a href="Industrial.html" data-i18n="nav.industrial">
             Industrial
         </a>
 
         <a
             href="Healthcare.html"
-            aria-current="page">
+            aria-current="page" data-i18n="nav.healthcare">
             Healthcare
         </a>
 
-        <a href="Infrastructure.html">
+        <a href="Infrastructure.html" data-i18n="nav.infrastructure">
             Infrastructure
         </a>
 
-        <a href="/pages/ConsumerProducts.html">
-            Consumer Products
-        </a>
 
         <a href="Defense.html">
             DELLA DEFENSE
         </a>
 
-        <a href="About.html">
-            Company
-        </a>
+        <details class="mobile-company">
+            <summary data-i18n="nav.company">Company</summary>
+            <a href="/pages/About.html" data-i18n="nav.aboutPage">About</a>
+            <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">Strategic Engagement</a>
+            <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">Future Projects</a>
+            <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">Trusted By</a>
+        </details>
 
-        <a href="Contact.html">
+        <a href="Contact.html" data-i18n="nav.contactUs">
             Contact Us
         </a>
 
@@ -1091,7 +884,7 @@
                 <img
                     src="/assets/images/img/healthcare3.webp"
                     alt="Healthcare Hero"
-                    class="hero-bg">
+                    class="hero-bg" data-i18n-alt="healthcare.healthcareHero">
 
             </picture>
 
@@ -1101,18 +894,18 @@
 
             <div class="hero-content">
 
-                <small class="hero-tag">
+                <small class="hero-tag" data-i18n="healthcare.dellaHealthcareSolutions">
                     DELLA HEALTHCARE SOLUTIONS
                 </small>
 
 
-                <h1>
+                <h1 data-i18n="healthcare.healthcareEquipmentIntegratedSupportSolutions">
                     Healthcare Equipment &amp; Integrated Support
                     Solutions
                 </h1>
 
 
-                <p class="hero-description">
+                <p class="hero-description" data-i18n="healthcare.dellagroupSupportsHealthcareInstitutionsAndEmergency">
                     DELLAGROUP SUPPORTS HEALTHCARE INSTITUTIONS AND EMERGENCY RESPONSE OPERATIONS THROUGH RELIABLE MEDICAL EQUIPMENT, CLINICAL TRAINING SYSTEMS, AND FIELD DEPLOYMENT SOLUTIONS.
                 </p>
 
@@ -1132,11 +925,11 @@
 
                 <div class="text-box scroll-reveal reveal-up">
 
-                    <h2>
+                    <h2 data-i18n="home.supportingHealthcareOperations">
                         Supporting Healthcare Operations
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.providesOperationalSupportForHealthcareEnvironments">
                         Provides operational support for healthcare environments ranging from hospital facilities to emergency deployment settings.
                         Della Group is a Department of Health–FDA Licensed to Operate (FDA-LTO) medical device distributor, importer, and wholesaler, supplying compliant and reliable medical equipment to healthcare institutions, clinical training programs, and field medical operations.
                     </p>
@@ -1157,7 +950,7 @@
 
                     <img
                         src="/assets/images/img/healthcarecompile.webp"
-                        alt="Healthcare Operations">
+                        alt="Healthcare Operations" data-i18n-alt="healthcare.healthcareOperations">
 
                 </picture>
 
@@ -1182,7 +975,7 @@
 
                 <div
                     id="training-simulation"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.trainingSimulation">
 
                     Training &amp; Simulation
 
@@ -1191,26 +984,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="healthcare.medicalTrainingSimulation">
                         Medical Training &amp; Simulation
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.equipmentDesignedToSupportClinicalTraining">
                         Equipment designed to support clinical training,
                         medical education, and emergency response preparation.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.cprMannequins">
                             CPR Mannequins
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.trainingKitsAirwayModels">
                             Training Kits &amp; Airway Models
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.erSimulationTools">
                             ER Simulation Tools
                         </li>
 
@@ -1233,7 +1026,7 @@
                     <img
                         src="/assets/images/img/product/Simulation.webp"
                         alt="Medical Training and Simulation"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.medicalTrainingAndSimulation">
 
                 </picture>
 
@@ -1249,7 +1042,7 @@
 
                 <div
                     id="mobility-equipment"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.mobilityEquipment">
 
                     Mobility Equipment
 
@@ -1258,26 +1051,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="healthcare.patientCareMobileEquipment">
                         Patient Care &amp; Mobile Equipment
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.essentialEquipmentUsedInHospitalsClinics">
                         Essential equipment used in hospitals, clinics,
                         and healthcare for patient support and transport.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.wheelchairs">
                             Wheelchairs
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.examinationCobBeds">
                             Examination &amp; Cob Beds
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.nursingEquipment">
                             Nursing Equipment
                         </li>
 
@@ -1300,7 +1093,7 @@
                     <img
                         src="/assets/images/img/product/Medical-Equip.webp"
                         alt="Patient Care and Mobile Equipment"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.patientCareAndMobileEquipment">
 
                 </picture>
 
@@ -1316,7 +1109,7 @@
 
                 <div
                     id="emergency-field-gear"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.emergencyFieldGear">
 
                     Emergency &amp; Field Gear
 
@@ -1325,26 +1118,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="healthcare.emergencyFieldDeploymentGear">
                         Emergency &amp; Field Deployment Gear
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.rapidDeploymentMedicalResourcesDesignedFor">
                         Rapid deployment medical resources designed for
                         disaster response and field healthcare operations.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.dohMedicalTents">
                             DOH Medical Tents
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.portableRescueBedsCots">
                             Portable Rescue Beds &amp; Cots
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.emergencyKitsTraumaResponse">
                             Emergency Kits &amp; Trauma Response
                         </li>
 
@@ -1367,7 +1160,7 @@
                     <img
                         src="/assets/images/img/emergency.webp"
                         alt="Emergency and Field Deployment Gear"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.emergencyAndFieldDeploymentGear">
 
                 </picture>
 
@@ -1383,7 +1176,7 @@
 
                 <div
                     id="diagnostic-tools"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.diagnosticTools">
 
                     Diagnostic Tools
 
@@ -1392,26 +1185,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="healthcare.medicalInstrumentsDiagnosticTools">
                         Medical Instruments &amp; Diagnostic Tools
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.clinicalInstrumentsAndMedicalToolsUsed">
                         Clinical instruments and medical tools used for examination,
                         diagnostics, and healthcare procedures.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.surgicalScissorsForceps">
                             Surgical Scissors &amp; Forceps
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.clinicalToolsDiagnosticSupplies">
                             Clinical Tools &amp; Diagnostic Supplies
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.essentialMedicalInstruments">
                             Essential Medical Instruments
                         </li>
 
@@ -1434,7 +1227,7 @@
                     <img
                         src="/assets/images/img/MedInstruments.webp"
                         alt="Medical Instruments and Diagnostic Tools"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.medicalInstrumentsAndDiagnosticTools">
 
                 </picture>
 
@@ -1450,7 +1243,7 @@
 
                 <div
                     id="safety-equipment"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.safetyEquipment">
 
                     Safety Equipment
 
@@ -1459,26 +1252,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="nav.safetyProtectiveEquipment">
                         Safety &amp; Protective Equipment
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.protectiveGearAndEquipmentUsedBy">
                         Protective gear and equipment used by healthcare personnel
                         in clinical and emergency environments.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.hardHatsPpeGear">
                             Hard Hats &amp; PPE Gear
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.glovesMaskMedicalDisposables">
                             Gloves, Mask, &amp; Medical Disposables
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.sanitationSterilizationSupplies">
                             Sanitation &amp; Sterilization Supplies
                         </li>
 
@@ -1501,7 +1294,7 @@
                     <img
                         src="/assets/images/img/Safety.webp"
                         alt="Safety and Protective Equipment"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.safetyAndProtectiveEquipment">
 
                 </picture>
 
@@ -1517,7 +1310,7 @@
 
                 <div
                     id="water-sanitation-system"
-                    class="construction-label">
+                    class="construction-label" data-i18n="healthcare.waterSanitationSystem">
 
                     Water &amp; Sanitation System
 
@@ -1526,26 +1319,26 @@
 
                 <div class="construction-text">
 
-                    <h2>
+                    <h2 data-i18n="healthcare.waterDistributionSanitationSystems">
                         Water Distribution &amp; Sanitation Systems
                     </h2>
 
-                    <p>
+                    <p data-i18n="healthcare.mobileWaterAndSanitationSolutionsDesigned">
                         Mobile water and sanitation solutions designed to support
                         healthcare facilities and emergency deployments.
                     </p>
 
                     <ul>
 
-                        <li>
+                        <li data-i18n="healthcare.dohWaterTrailers">
                             DOH Water Trailers
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.mobileWaterSupplyUnits">
                             Mobile Water Supply Units
                         </li>
 
-                        <li>
+                        <li data-i18n="healthcare.fieldSanitationEquipment">
                             Field Sanitation Equipment
                         </li>
 
@@ -1568,7 +1361,7 @@
                     <img
                         src="/assets/images/img/water.webp"
                         alt="Water Distribution and Sanitation Systems"
-                        class="construction-image">
+                        class="construction-image" data-i18n-alt="healthcare.waterDistributionAndSanitationSystems">
 
                 </picture>
 
@@ -1592,7 +1385,7 @@
                 <img
                     src="/assets/images/logo/DellaGroupLight.webp"
                     alt="Della Group Logo"
-                    class="footer-logo">
+                    class="footer-logo" data-i18n-alt="nav.dellaGroupLogo">
 
 
                 <div class="footer-addresses">
@@ -1600,26 +1393,8 @@
 
                     <div class="footer-address">
 
-                        <h4>
-                            MAIN OFFICE
-                        </h4>
-
-                        <p>
-                            Aston Two, Serendra Bldg., 26th<br>
-                            Ave, Fort Bonifacio, Taguig City,<br>
-                            Philippines
-                        </p>
-
-                    </div>
-
-
-                    <div class="footer-line"></div>
-
-
-                    <div class="footer-address">
-
-                        <h4>
-                            BRANCH OFFICE
+                        <h4 data-i18n="footer.headquarters">
+                            HEADQUARTERS
                         </h4>
 
                         <p>
@@ -1646,7 +1421,7 @@
                         type="button"
                         aria-expanded="false">
 
-                        <span>
+                        <span data-i18n="nav.companyAlt">
                             COMPANY
                         </span>
 
@@ -1663,19 +1438,19 @@
 
                     <div class="footer-links">
 
-                        <a href="About.html">
+                        <a href="About.html" data-i18n="nav.mission">
                             Mission
                         </a>
 
-                        <a href="About.html">
+                        <a href="About.html" data-i18n="nav.vision">
                             Vision
                         </a>
 
-                        <a href="About.html">
+                        <a href="About.html" data-i18n="nav.aboutUs">
                             About Us
                         </a>
 
-                        <a href="TrustedBy.html">
+                        <a href="TrustedBy.html" data-i18n="nav.trustedBy">
                             Trusted By
                         </a>
 
@@ -1691,7 +1466,7 @@
                         type="button"
                         aria-expanded="false">
 
-                        <span>
+                        <span data-i18n="footer.ourServices">
                             OUR SERVICES
                         </span>
 
@@ -1708,27 +1483,27 @@
 
                     <div class="footer-links">
 
-                        <a href="Defense.html">
+                        <a href="Defense.html" data-i18n="footer.defense">
                             Defense
                         </a>
 
-                        <a href="Industrial.html">
+                        <a href="Industrial.html" data-i18n="nav.industrial">
                             Industrial
                         </a>
 
-                        <a href="Infrastructure.html">
+                        <a href="Infrastructure.html" data-i18n="nav.infrastructure">
                             Infrastructure
                         </a>
 
-                        <a href="Healthcare.html">
+                        <a href="Healthcare.html" data-i18n="footer.medical">
                             Medical
                         </a>
 
-                        <a href="Industrial.html">
+                        <a href="Industrial.html" data-i18n="footer.supplyChain">
                             Supply Chain
                         </a>
 
-                        <a href="Aquapure.html">
+                        <a href="Aquapure.html" data-i18n="footer.waterTreatment">
                             Water Treatment
                         </a>
 
@@ -1744,7 +1519,7 @@
                         type="button"
                         aria-expanded="false">
 
-                        <span>
+                        <span data-i18n="footer.contactUs">
                             CONTACT US
                         </span>
 
@@ -1791,7 +1566,7 @@
         class="scroll-to-top"
         type="button"
         aria-label="Scroll back to the top"
-        title="Back to top">
+        title="Back to top" data-i18n-aria-label="footer.scrollBackToTheTop" data-i18n-title="footer.backToTop">
 
         <span
             class="material-icons"
@@ -1805,12 +1580,15 @@
 
 
     <script src="/assets/js/common.js"></script>
-    <script src="/assets/js/index.js?v=20260827-reveal2"></script>
+    <script src="/assets/js/index.js?v=20261217-language1"></script>
     <script src="/assets/js/search.js"></script>
     <script src="/assets/js/security.js"></script>
     <script src="/assets/js/cache.js"></script>
-    <script src="/sw.js"></script>
 
 
+    <script src="../assets/js/assistant-replies.js"></script>
+    <script src="../assets/js/website-knowledge.js"></script>
+    <script src="../assets/js/website-search.js"></script>
+    <script src="../assets/js/assistant.js"></script>
 </body>
 </html>

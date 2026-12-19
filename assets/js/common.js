@@ -2,6 +2,33 @@
    DELLA — CROSS-PAGE SMOOTH SECTION NAVIGATION
 ========================================================= */
 
+// Preserve the hero's drag and context-menu behavior without inline handlers.
+const dellaHeroSurface = document.querySelector(".hero-placeholder");
+for (const event of ["contextmenu", "dragstart"]) {
+    dellaHeroSurface?.addEventListener(event, action => action.preventDefault());
+}
+
+// Product posters remain visible until the clip enters the viewport.
+// Keep the original single MP4 source and let native muted autoplay handle looping.
+for (const clip of document.querySelectorAll("video[data-product-autoplay]")) {
+    const start = () => {
+        clip.autoplay = true;
+        clip.preload = "auto";
+        clip.play().catch(() => {}); // Browser autoplay policy still applies.
+    };
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            start();
+        });
+        observer.observe(clip);
+    } else {
+        start();
+    }
+}
+
+const dellaReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DELLA_SECTION_KEY = "della-section-target";
 
 /*
@@ -103,6 +130,12 @@ function dellaSmoothScrollTo(
             dellaNavbarOffset()
         );
 
+
+    if (dellaReducedMotion.matches) {
+        window.scrollTo(0, targetPosition);
+        html.style.scrollBehavior = oldScrollBehavior;
+        return;
+    }
 
     const distance =
         targetPosition -
@@ -527,6 +560,11 @@ document.addEventListener(
             );
 
 
+            if (dellaReducedMotion.matches) {
+                paragraph.textContent = originalText;
+                return;
+            }
+
             const chars =
                 "abcdefghijklmnopqrstuvwxyz     ";
 
@@ -685,7 +723,7 @@ document.addEventListener(
 
 
                             paragraph.innerText =
-                                originalText;
+                                paragraph.dataset.text;
 
 
                             item.classList.remove(
@@ -1505,6 +1543,10 @@ document.addEventListener(
                     Cancel any existing scroll animation
                 */
                 stopScrollAnimation();
+                if (dellaReducedMotion.matches) {
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                    return;
+                }
 
 
                 const startPosition =

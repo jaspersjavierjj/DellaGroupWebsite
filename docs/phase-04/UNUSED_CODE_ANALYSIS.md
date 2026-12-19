@@ -1,0 +1,4 @@
+# Reachability
+Inventory covers 24 JS and 53 CSS files outside deferred scope. Five scripts and one stylesheet outside the package remain available to development. See CODE_INVENTORY.csv for individual classifications. Unmeasured means no usable sample. Peak coverage uses Chrome V8 ranges and CSS rule tracking on sampled routes. It measures portions of source reached during a visit, including interactive states. It cannot establish site-wide dead code.
+
+Retain language, assistant, mobile, hover, focus, gallery, offline and animation paths. performance.js is dormant and could duplicate media, lazy-loading or reveal work if activated. No blanket purge. The verified removals are listed in DUPLICATE_CODE_CONSOLIDATION.

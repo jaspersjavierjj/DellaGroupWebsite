@@ -1,0 +1,8 @@
+# Outstanding decisions
+
+1. Keep release blocked. Resolve the 67 public dependencies on deferred products in an approved scope. The originals remain excluded.
+2. Verify cPanel, host permissions, WP roots, TLS and a production recovery drill using the [rollout guide](PRODUCTION_SECURITY_ROLLOUT_GUIDE.md). Confirm that root-scope worker registration cannot interfere with other applications. Confirm authentication responses are private and no-store.
+3. Identify partner framing, font privacy, geographical data licensing and external script requirements. Decide on an approved CSP reporting destination, access controls and retention. Review transitive dependencies and distribution hashes before considering SRI or mirroring.
+4. Test the Apache example on isolated staging, including correct response MIME and byte ranges, 404s, certificates, .well-known challenges and provider header inheritance. Repeat phone and tablet testing on Safari and Android Chrome, including low bandwidth, offline upgrades and returning users. Confirm actual globe interaction, not only library presence.
+5. Consider an independent authorized review before any production activation. No confirmed credentials require rotation. Scan retained archives and Git history privately if stronger assurance is required. No new tools were installed.
+6. Obtain separate approval for release and for Phase 4. No production changes, security subscriptions or Phase 4 work have started.

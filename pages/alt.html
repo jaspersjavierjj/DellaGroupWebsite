@@ -15,165 +15,256 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <link rel="icon" type="image/webp" href="/assets/images/img/favicon.webp">
-    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/mobile-company.css">
+    <link rel="stylesheet" href="/assets/css/desktop-navigation.css">
+    <link rel="stylesheet" href="../assets/css/assistant.css">
+    <link rel="stylesheet" href="../assets/css/language.css">
+    <script defer src="../assets/js/language.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
 </head>
 <body>
+    <div id="page-loader" aria-hidden="true"></div>
+    <script async src="../assets/js/page-loader.js"></script>
 
     <header class="navbar">
 
-        <a href="\index.html" class="nav-logo">
-            <img src="\assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo">
+        <a href="/index.html" class="nav-logo">
+            <img src="/assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo" data-i18n-alt="nav.dellaGroupLogo">
         </a>
-
+        
         <nav class="nav-menu">
+        <!--
+            SECTION HASH TARGETS REQUIRED ON DESTINATION PAGES:
+
+            Industrial.html
+            #construction
+            #industrial-tools
+
+            Healthcare.html
+            #training-simulation
+            #mobility-equipment
+            #emergency-field-gear
+            #diagnostic-tools
+            #safety-equipment
+            #water-sanitation-system
+
+            Infrastructure.html
+            #smart-mobility
+            #professional-apparel
+            #road-safety
+            #field-deployment
+        -->
 
             <div class="nav-item">
-                <a href="pages/Industrial.html">Industrial</a>
+                <a href="/pages/Industrial.html" data-i18n="nav.industrial">Industrial</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>INDUSTRIAL SOLUTION</h4>
-                        <p>
-                            Construction, manufacturing, logistics, and industrial operations require dependable equipment and reliable support.
-                            <br>
-                            <br>
-                            We provide technologies and equipment designed to improve productivity, maintain safety, and support operational success across challenging environments.
-
+                        <h4 data-i18n="nav.industrialSolution">INDUSTRIAL SOLUTION</h4>
+                        <p data-i18n="nav.providesEngineeredIndustrialEquipmentAndSystems">
+                            Provides engineered industrial equipment and systems tailored for construction,
+                            infrastructure, and facility environments. Our solutions from drilling systems
+                            to parking and facility infrastructure are designed for durability, operational
+                            efficiency, and long-term reliability.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CAPABILITY AREAS</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Scaffolding Systems</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Site Solutions</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Boom Lifts</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Hydraulic Ladders</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Lifting Equipment</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Drilling Equipment</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Industrial Tools</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Construction Machinery</li>
+                            <li>
+                                <a href="/pages/Industrial.html#construction">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.constructionEquipmentSiteSolutions">Construction Equipment &amp; Site Solutions</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Industrial.html#industrial-tools">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.drillingToolsMachinery">Drilling Tools &amp; Machinery</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Geo.html">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.smartLightingInfrastructureSystem">Smart Lighting Infrastructure System</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Meterx.html">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.intelligentUtilityMonitoringSystem">Intelligent Utility Monitoring System</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Aquapure.html">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.waterPurificationSystems">Water Purification Systems</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Parking.html">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.automatedParkingSystem">Automated Parking System</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <div class="nav-item">
-                <a href="pages/Healthcare.html">Healthcare</a>
+                <a href="/pages/Healthcare.html" data-i18n="nav.healthcare">Healthcare</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>CAPABILITY AREAS</h4>
-                        <p>
-                        Healthcare professionals and emergency responders operate where readiness matters most.
-                        <br>
-                        <br>
-                        We provide medical technologies, training systems, patient care equipment, and emergency response solutions designed to improve preparedness, strengthen response capabilities, and support better outcomes.
+                        <h4 data-i18n="nav.healthcareSolution">HEALTHCARE SOLUTION</h4>
+                        <p data-i18n="nav.supportsHealthcareInstitutionsAndEmergencyResponse">
+                            Supports healthcare institutions and emergency response operations through reliable medical equipment,
+                            clinical training systems, and field deployment solutions.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CAPABILITY AREAS</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Medical Training Systems</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Patient Care Equipment</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Medical Tents</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Diagnostic Equipment</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Clinical Instruments</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>PPE Solutions</li>
+                            <li>
+                                <a href="/pages/Healthcare.html#training-simulation">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.medicalTrainingSimulations">Medical Training &amp; Simulations</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Healthcare.html#mobility-equipment">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.patientCareMobility">Patient Care &amp; Mobility</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Healthcare.html#emergency-field-gear">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.emergencyMedicalSolutions">Emergency Medical Solutions</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Healthcare.html#diagnostic-tools">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.medicalInstrumentsDiagnosis">Medical Instruments &amp; Diagnosis</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Healthcare.html#safety-equipment">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.safetyProtectiveEquipment">Safety &amp; Protective Equipment</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Healthcare.html#water-sanitation-system">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.waterSanitationSystems">Water &amp; Sanitation Systems</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
 
             <div class="nav-item">
-                <a href="pages/Infrastructure.html">Infrastructure</a>
+                <a href="/pages/Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
                 <div class="nav-dropdown">
                     <div class="dropdown-info">
-                        <h4>INFRASTRUCTURE SOLUTION</h4>
-                        <p>
-                        Modern infrastructure requires visibility, efficiency, and control.
-                        <br>
-                        <br>
-                        We provide integrated technologies and operational solutions that support transportation networks, public facilities, mobility systems, and smart infrastructure initiatives.
-                        <br>
-                        <br>
-                        Our solutions help organizations improve decision-making, optimize resources, and enhance operational performance.
+                        <h4 data-i18n="nav.infrastructureSolution">INFRASTRUCTURE SOLUTION</h4>
+                        <p data-i18n="nav.productsSupportingTransportationPublicSafetyFacilities">
+                            Products supporting transportation, public safety, facilities management, and field operations.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>CAPABILITY AREAS</h4>
+                        <h4 data-i18n="nav.categories">CATEGORIES</h4>
                         <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Parking Management Systems</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>RFID Access Control</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>ANPR Solutions</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Event & Deployment Solutions</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Facility & Workplace Solutions</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Mobility Equipment</li>
+                            <li>
+                                <a href="/pages/Infrastructure.html#smart-mobility">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.trafficParkingManagementSystems">Traffic &amp; Parking Management Systems</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Infrastructure.html#road-safety">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.roadSafetyInfrastructureProducts">Road Safety &amp; Infrastructure Products</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/pages/Infrastructure.html#field-deployment">
+                                    <span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
+                                    <span data-i18n="nav.eventFieldDeploymentGear">Event &amp; Field Deployment Gear</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
-
-            <div class="nav-item">
-                <a href="pages/ConsumerProducts.html">Consumer Products</a>
-                <div class="nav-dropdown">
-                    <div class="dropdown-info">
-                        <h4>PERSONAL CARE</h4>
-                        <p>
-                            Products designed for personal care and everyday consumer use.
-                        </p>
-                    </div>
-
-                    <div class="dropdown-categories">
-                        <h4>PRODUCTS</h4>
-                        <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Azelane Facial Soap</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Skincare Products</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Wellness Products</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
+                
             <span class="nav-separator"></span>
 
             <div class="nav-item" id="defenseNav">
-                <a href="pages/Defense.html" class="defense-link">DELLA <span>DEFENSE</span></a>
+                <a href="/pages/Defense.html" class="defense-link">DELLA <span>DEFENSE</span></a>
 
                 <div class="nav-dropdown defense-dropdown">
                     <div class="dropdown-info">
-                        <h4>SYSTEM ARCHITECTURE</h4>
-                        <p>
-                            Modern warfare demands more than combat power.
-                            <br><br>
-                            Success depends on the ability to protect personnel, sustain forces, and maintain operational effectiveness across complex and contested environments.
-                            <br><br>
-                            DELLA Defense delivers survivability, sustainment, and autonomous capabilities designed to support mission success across the modern battlespace.
+                        <h4 data-i18n="nav.systemArchitecture">SYSTEM ARCHITECTURE</h4>
+                        <p data-i18n="nav.weDevelopSurvivableSustainmentSystemsDesigned">
+                            We develop survivable sustainment systems designed to address operational gaps exposed by modern warfare.
+                            Our focus is the integration of sustainment capability with survivability principles.
                         </p>
                     </div>
 
                     <div class="dropdown-categories">
-                        <h4>LAYERS</h4>
+                        <h4 data-i18n="nav.layers">LAYERS</h4>
                         <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>TIER 1</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>TIER 2</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>TIER 3</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>SUPPORT EQUIPMENT</li>
+                            <li>
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                <a href="/pages/Tier1.html" data-i18n="nav.tier1">TIER 1</a>
+                            </li>
+                            <li>
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                <a href="/pages/Tier2.html" data-i18n="nav.tier2">TIER 2</a>
+                            </li>
+                            <li>
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                <a href="/pages/Tier3.html" data-i18n="nav.tier3">TIER 3</a>
+                            </li>
+                            <li>
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                <a href="/pages/SupportEquipment.html" data-i18n="nav.supportEquipment">SUPPORT EQUIPMENT</a>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </div>
-
         </nav>
 
         <div class="nav-actions">
-            <a href="#" class="search-link">
+            <a href="#" class="search-link" data-i18n="nav.search">
                 Search
                 <span class="material-icons">search</span>
             </a>
 
             <div class="nav-item company-item">
-                <a href="#" class="company-link">
+
+                <a href="/pages/About.html" class="company-link" data-i18n="nav.company">
                     Company
                     <span class="company-icon">
                         <span class="icon-plus">+</span>
@@ -181,29 +272,138 @@
                     </span>
                 </a>
 
+                <!-- NOW USING SAME SYSTEM: nav-dropdown -->
                 <div class="nav-dropdown company-dropdown">
-                    <div class="dropdown-info">
-                        <h4>COMPANY</h4>
-                        <p>
-                            Learn more about Della Group, our operating divisions, leadership,
-                            projects, and long-term development direction.
-                        </p>
-                    </div>
 
-                    <div class="dropdown-categories">
-                        <h4>COMPANY LINKS</h4>
-                        <ul>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>About Us</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Leadership</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Projects</li>
-                            <li><span class="list-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>Contact</li>
-                        </ul>
+                    <!-- LEFT INFO -->
+                <div class="dropdown-info">
+                    <h4 data-i18n="nav.companyAlt">COMPANY</h4>
+                    <p data-i18n="nav.learnMoreAboutDellaGroupOur">
+                        Learn more about Della Group, our operating divisions, leadership,
+                        projects, and long-term development direction.
+                    </p>
+
+                    <!-- NEW SOCIAL SECTION -->
+                    <div class="company-social">
+                        <h4 data-i18n="nav.social">SOCIAL</h4>
+                        <p class="ig">IG</p>
                     </div>
                 </div>
+
+                <!-- RIGHT GRID (2 COLUMNS) -->
+                <div class="dropdown-categories company-grid">
+
+                    <!-- COLUMN 1 -->
+                <div class="company-col">
+                    <h4 data-i18n="nav.learnMore">LEARN MORE</h4>
+                    <ul>
+                        <li>
+                            <a href="/pages/Contact.html" data-i18n="nav.contactUs">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Contact Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/pages/About.html" data-i18n="nav.aboutUs">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                About Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/pages/About.html" data-i18n="nav.mission">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Mission
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/pages/About.html" data-i18n="nav.vision">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Vision
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- COLUMN 2 -->
+                <div class="company-col">
+                    <h4 data-i18n="nav.explore">EXPLORE</h4>
+                    <ul>
+                        <li>
+                            <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Strategic Engagement
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Future Projects
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">
+                                <span class="list-icon">
+                                    <span class="icon-plus">+</span>
+                                    <span class="icon-minus">−</span>
+                                </span>
+                                Trusted By
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                </div>
+
+                </div>
+
             </div>
         </div>
 
+        <button class="mobile-menu-btn" aria-label="Open menu" data-i18n-aria-label="nav.openMenu">
+            <span class="material-icons">menu</span>
+        </button>
+
     </header>
+
+    <div class="mobile-menu-panel">
+        <a href="" class="mobile-menu-link-search" data-i18n="nav.search">Search</a>
+        <br>
+        <a href="/pages/Industrial.html" data-i18n="nav.industrial">Industrial</a>
+        <a href="/pages/Healthcare.html" data-i18n="nav.healthcare">Healthcare</a>
+        <a href="/pages/Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
+        <a href="/pages/Defense.html">DELLA DEFENSE</a>
+        <details class="mobile-company">
+            <summary data-i18n="nav.company">Company</summary>
+            <a href="/pages/About.html" data-i18n="nav.aboutPage">About</a>
+            <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">Strategic Engagement</a>
+            <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">Future Projects</a>
+            <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">Trusted By</a>
+        </details>
+        <a href="/pages/Contact.html" data-i18n="nav.contactUs">Contact Us</a>
+    </div>
 
     <!-- FIRST PAGE -->
     <section id="FirstPage" class="first-page">
@@ -217,7 +417,7 @@
 
             <div class="unit-content">
                 <h2>DELLA Solutions</h2>
-                    <p data-text="Delivers practical, integrated solutions that support infrastructure and operations, enabling organizations to operate more efficiently with systems built for reliability, compliance, and sustained performance.">
+                    <p data-text="Delivers practical, integrated solutions that support infrastructure and operations, enabling organizations to operate more efficiently with systems built for reliability, compliance, and sustained performance." data-i18n="home.deliversPracticalIntegratedSolutionsThatSupport">
                         Delivers practical, integrated solutions that support infrastructure and
                         operations, enabling organizations to operate more efficiently with systems
                         built for reliability, compliance, and sustained performance.
@@ -230,7 +430,7 @@
 
             <div class="unit-content">
                 <h2>DELLA Defense</h2>
-                    <p data-text="Provides advanced survivability systems built to support high-demand operational environments through mobility, protection, sustainment, and mission-ready field capability.">
+                    <p data-text="Provides advanced survivability systems built to support high-demand operational environments through mobility, protection, sustainment, and mission-ready field capability." data-i18n="home.providesAdvancedSurvivabilitySystemsBuiltTo">
                         Provides advanced survivability systems built to support high-demand
                         operational environments through mobility, protection, sustainment, and
                         mission-ready field capability.
@@ -245,8 +445,8 @@
 
         <div class="sector industrial">
             <div class="sector-content">
-                <h3>Industrial</h3>
-                <p data-text="Reliable Industrial Capability">
+                <h3 data-i18n="nav.industrial">Industrial</h3>
+                <p data-text="Reliable Industrial Capability" data-i18n="home.reliableIndustrialCapability">
                     Reliable Industrial Capability
                 </p>
             </div>
@@ -254,8 +454,8 @@
 
         <div class="sector healthcare">
             <div class="sector-content">
-                <h3>Healthcare</h3>
-                <p data-text="Supporting Healthcare Operations">
+                <h3 data-i18n="nav.healthcare">Healthcare</h3>
+                <p data-text="Supporting Healthcare Operations" data-i18n="home.supportingHealthcareOperations">
                     Supporting Healthcare Operations
                 </p>
             </div>
@@ -263,8 +463,8 @@
 
         <div class="sector infrastructure">
             <div class="sector-content">
-                <h3>Infrastructure</h3>
-                <p data-text="Building Systems for Long-Term Development">
+                <h3 data-i18n="nav.infrastructure">Infrastructure</h3>
+                <p data-text="Building Systems for Long-Term Development" data-i18n="home.buildingSystemsForLongTermDevelopment">
                     Building Systems for Long-Term Development
                 </p>
             </div>
@@ -291,15 +491,15 @@
     <section class="della-delivers">
 
         <div class="delivers-title">
-            <h2>What DELLA Delivers</h2>
+            <h2 data-i18n="home.whatDellaDelivers">What DELLA Delivers</h2>
         </div>
 
         <div class="delivers-content">
 
             <div class="delivers-copy">
-                <h3>DELLA Group Follows a Complete Operational System</h3>
+                <h3 data-i18n="home.dellaGroupFollowsACompleteOperational">DELLA Group Follows a Complete Operational System</h3>
 
-                <p>
+                <p data-i18n="home.deliveringSolutionsEnsuringEachProjectIs">
                     Delivering solutions, ensuring each project is properly executed,
                     aligned with operational needs, and supported for long-term use.
                     This allows organizations to operate with consistency, reliability,
@@ -310,23 +510,23 @@
             <div class="delivers-slider">
 
                 <div class="slide active">
-                    <h3>INFRASTRUCTURE</h3>
+                    <h3 data-i18n="home.infrastructure">INFRASTRUCTURE</h3>
                 </div>
 
                 <div class="slide">
-                    <h3>MONITORING</h3>
+                    <h3 data-i18n="home.monitoringAlt">MONITORING</h3>
                 </div>
 
                 <div class="slide">
-                    <h3>OPERATIONS SUPPORT</h3>
+                    <h3 data-i18n="home.operationsSupportAlt">OPERATIONS SUPPORT</h3>
                 </div>
 
                 <div class="slide">
-                    <h3>FIELD DEPLOYMENT</h3>
+                    <h3 data-i18n="home.fieldDeploymentAlt">FIELD DEPLOYMENT</h3>
                 </div>
 
                 <div class="slide">
-                    <h3>DEFENSE CAPABILITY</h3>
+                    <h3 data-i18n="home.defenseCapabilityAlt">DEFENSE CAPABILITY</h3>
                 </div>
 
                 <div class="slide-indicators">
@@ -350,22 +550,11 @@
     <footer class="footer">
 
         <div class="footer-left">
-            <img src="assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo" class="footer-logo">
+            <img src="assets/images/logo/DellaGroupLight.webp" alt="Della Group Logo" class="footer-logo" data-i18n-alt="nav.dellaGroupLogo">
 
             <div class="footer-addresses">
                 <div class="footer-address">
-                    <h4>MAIN OFFICE</h4>
-                    <p>
-                        Aston Two, Serendra Bldg., 26th<br>
-                        Ave, Fort Bonifacio, Taguig City,<br>
-                        Philippines
-                    </p>
-                </div>
-
-                <div class="footer-line"></div>
-
-                <div class="footer-address">
-                    <h4>BRANCH OFFICE</h4>
+                    <h4 data-i18n="footer.headquarters">HEADQUARTERS</h4>
                     <p>
                         1st Floor Vista Mall Santa Rosa-Tagaytay Road<br>
                         Don Jose, City of Santa Rosa, Laguna, 4026
@@ -377,25 +566,25 @@
         <div class="footer-columns">
 
             <div class="footer-col">
-                <h4>COMPANY</h4>
-                <a href="#">Mission</a>
-                <a href="#">Vision</a>
+                <h4 data-i18n="nav.companyAlt">COMPANY</h4>
+                <a href="#" data-i18n="nav.mission">Mission</a>
+                <a href="#" data-i18n="nav.vision">Vision</a>
                 <a href="#">About us</a>
                 <a href="#">Sectors</a>
             </div>
 
             <div class="footer-col">
-                <h4>OUR SERVICES</h4>
-                <a href="#">Defense</a>
-                <a href="#">Industrial</a>
+                <h4 data-i18n="footer.ourServices">OUR SERVICES</h4>
+                <a href="#" data-i18n="footer.defense">Defense</a>
+                <a href="#" data-i18n="nav.industrial">Industrial</a>
                 <a href="#">Government</a>
-                <a href="#">Medical</a>
-                <a href="#">Supply Chain</a>
-                <a href="#">Water Treatment</a>
+                <a href="#" data-i18n="footer.medical">Medical</a>
+                <a href="#" data-i18n="footer.supplyChain">Supply Chain</a>
+                <a href="#" data-i18n="footer.waterTreatment">Water Treatment</a>
             </div>
 
             <div class="footer-col">
-                <h4>CONTACT US</h4>
+                <h4 data-i18n="footer.contactUs">CONTACT US</h4>
                 <a href="mailto:MRK@Della-group.com">MRK@Della-group.com</a>
                 <a href="tel:+639260355668">(+63) 926 035 5668</a>
             </div>
@@ -405,10 +594,14 @@
     </footer>
     
 
-    <script src="assets/js/index.js"></script>
+    <script src="../assets/js/index.js?v=20261217-language1"></script>
     <script src="/assets/js/search.js"></script>
     <script src="/assets/js/cache.js"></script>
     <script src="/sw.js"></script>
 
+    <script src="../assets/js/assistant-replies.js"></script>
+    <script src="../assets/js/website-knowledge.js"></script>
+    <script src="../assets/js/website-search.js"></script>
+    <script src="../assets/js/assistant.js"></script>
 </body>
 </html>

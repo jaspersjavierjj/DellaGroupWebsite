@@ -1,0 +1,3196 @@
+
+/* =====================================================
+   DELLA GLOBAL INTERACTIVE SYSTEM
+   VERSION 1.0 — TACTICAL VIEW
+===================================================== */
+
+.dg-system {
+
+    --dg-background: #050805;
+    --dg-panel: #0b110d;
+    --dg-panel-light: #131e16;
+
+    --dg-border: #303d32;
+    --dg-border-active: #8a9460;
+
+    --dg-text: #e0e8dc;
+    --dg-muted: #81947b;
+    --dg-accent: #a8d675;
+
+    --dg-globe-height: 620px;
+
+}
+
+
+/* =====================================================
+   SCOPED GLOBAL GLOBE RESET
+===================================================== */
+
+.dg-system,
+.dg-system * {
+
+    box-sizing: border-box;
+
+}
+
+.dg-system {
+
+    color: var(--dg-text);
+
+    font-family: "Geologica", sans-serif;
+
+    line-height: normal;
+
+}
+
+.dg-system p,
+.dg-system h1,
+.dg-system h2,
+.dg-system h3 {
+
+    margin: 0;
+    padding: 0;
+
+}
+
+.dg-system button {
+
+    font-family: inherit;
+
+}
+
+
+/* Standalone development page only */
+
+body:has(> .dg-page) {
+
+    margin: 0;
+
+    background: #050805;
+
+}
+
+/* =====================================================
+   PAGE CONTAINER
+===================================================== */
+
+.dg-page {
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.dg-system {
+
+    width: 100%;
+    max-width: 1600px;
+
+    background: var(--dg-panel);
+
+    border: 1px solid var(--dg-border);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.dg-header {
+
+    min-height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px 28px;
+
+    border-bottom: 1px solid var(--dg-border);
+
+}
+
+.dg-eyebrow {
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+
+}
+
+.dg-header :is(h1, h3) {
+
+    font-size: clamp(20px, 2vw, 30px);
+
+    font-weight: 600;
+    letter-spacing: 1px;
+
+}
+
+.dg-status {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--dg-accent);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+
+}
+
+.dg-status-dot {
+
+    width: 6px;
+    height: 6px;
+
+    background: var(--dg-accent);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--dg-accent);
+
+    animation: dg-status-pulse 2s infinite;
+
+}
+
+@keyframes dg-status-pulse {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .4;
+    }
+
+}
+
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.dg-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        280px;
+
+}
+
+
+/* =====================================================
+   GLOBE VIEWPORT
+===================================================== */
+
+.dg-viewport {
+
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    height: var(--dg-globe-height);
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            #14261a 0%,
+            #0b160e 40%,
+            #0b110d 75%
+        );
+
+}
+
+#dg-globe {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    cursor: grab;
+
+}
+
+#dg-globe:active {
+
+    cursor: grabbing;
+
+}
+
+#dg-globe canvas {
+
+    display: block;
+
+    outline: none;
+
+    touch-action: none;
+
+}
+
+
+/* =====================================================
+   GLOBE INFORMATION OVERLAY
+===================================================== */
+
+.dg-overlay {
+
+    position: absolute;
+
+    top: 22px;
+    left: 20px;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+}
+
+.dg-overlay p {
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    line-height: 1.9;
+
+}
+
+.dg-coordinates {
+
+    position: absolute;
+
+    bottom: 20px;
+    left: 20px;
+
+    z-index: 5;
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+    letter-spacing: 1.4px;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   LOADING STATE
+===================================================== */
+
+#dg-loading {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: var(--dg-accent);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    z-index: 10;
+
+}
+
+#dg-loading[hidden] {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   RIGHT LOCATION PANEL
+===================================================== */
+
+.dg-sidebar {
+
+    padding: 22px 18px;
+
+    border-left: 1px solid var(--dg-border);
+
+    background: #0d1510;
+
+    min-width: 0;
+
+}
+
+.dg-sidebar-title {
+
+    font-size: 10px;
+    font-weight: 400;
+
+    letter-spacing: 2px;
+
+    color: var(--dg-muted);
+
+    margin-bottom: 22px;
+
+}
+
+#dg-locations {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+/* =====================================================
+   LOCATION BUTTONS
+===================================================== */
+
+.dg-location {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 90px;
+
+    padding: 18px 14px;
+
+    border: 1px solid var(--dg-border);
+    border-radius: 5px;
+
+    color: var(--dg-text);
+    background: var(--dg-panel-light);
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+
+}
+
+.dg-location:hover {
+
+    background: #203021;
+
+    border-color: #70845d;
+
+    transform: translateY(-2px);
+
+}
+
+.dg-location.active {
+
+    background: #1e2d1d;
+
+    border-color: var(--dg-border-active);
+
+}
+
+.dg-location strong {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+}
+
+.dg-location strong::before {
+
+    content: "◉";
+
+    font-size: 13px;
+
+    color: var(--dg-accent);
+
+}
+
+.dg-location small {
+
+    display: block;
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+    font-weight: 300;
+
+    margin-top: 12px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =====================================================
+   LOCATION DETAILS
+===================================================== */
+
+.dg-details {
+
+    margin-top: 26px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--dg-border);
+
+    font-size: 12px;
+    font-weight: 300;
+
+    line-height: 1.8;
+
+    color: #a0b19b;
+
+    overflow-wrap: anywhere;
+
+}
+
+.dg-details h2 {
+
+    color: var(--dg-text);
+
+    font-size: 18px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+
+}
+
+.dg-details .dg-detail-address {
+
+    white-space: pre-line;
+
+}
+
+.dg-details .dg-detail-coordinate {
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+/* =====================================================
+   BOTTOM CONTROL PANEL
+===================================================== */
+
+.dg-controls {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 16px 20px;
+
+    border-top: 1px solid var(--dg-border);
+
+}
+
+.dg-instructions {
+
+    color: var(--dg-muted);
+
+    font-size: 10px;
+    letter-spacing: 1.4px;
+
+    line-height: 1.8;
+
+}
+
+.dg-control-buttons {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-shrink: 0;
+
+}
+
+.dg-control-buttons button {
+
+    min-height: 38px;
+
+    padding: 10px 14px;
+
+    background: #152017;
+
+    border: 1px solid #40513a;
+    border-radius: 5px;
+
+    color: var(--dg-text);
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+
+        background .3s ease,
+        border-color .3s ease;
+
+}
+
+.dg-control-buttons button:hover {
+
+    background: #293d25;
+
+    border-color: var(--dg-accent);
+
+}
+
+.dg-system button:focus-visible {
+
+    outline: 2px solid var(--dg-accent);
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================================
+   LOCATION MARKER OVERLAY
+===================================================== */
+
+.dg-marker {
+
+    position: relative;
+
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+
+    border: 0;
+    background: transparent;
+
+    color: #dbf4bc;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+}
+
+.dg-marker-core {
+
+    position: absolute;
+
+    inset: 7px;
+
+    background: #d6f4b1;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 6px #b7e58d,
+        0 0 14px #a8d675,
+        0 0 24px #a8d675;
+
+}
+
+.dg-marker-ring {
+
+    position: absolute;
+
+    inset: 2px;
+
+    border: 1px solid #b7e58d;
+    border-radius: 50%;
+
+    animation: dg-marker-pulse 2s infinite;
+
+}
+
+.dg-marker-name {
+
+    position: absolute;
+
+    left: 28px;
+    top: 5px;
+
+    color: #d6ebc2;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    text-shadow: 0 0 8px #a8d675;
+
+}
+
+.dg-marker.active .dg-marker-core {
+
+    background: #ffffff;
+
+    box-shadow:
+
+        0 0 10px #ffffff,
+        0 0 20px #a8d675;
+
+}
+
+@keyframes dg-marker-pulse {
+
+    from {
+
+        transform: scale(.7);
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform: scale(1.8);
+        opacity: 0;
+
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .dg-system {
+
+        --dg-globe-height: 520px;
+
+    }
+
+    .dg-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            230px;
+
+    }
+
+    .dg-page {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .dg-system {
+
+        --dg-globe-height: 420px;
+
+    }
+
+    .dg-page {
+
+        padding: 12px;
+
+        align-items: flex-start;
+
+    }
+
+    .dg-header {
+
+        padding: 20px 16px;
+
+        min-height: 90px;
+
+    }
+
+    .dg-eyebrow {
+
+        font-size: 8px;
+
+        letter-spacing: 1.5px;
+
+    }
+
+    .dg-status {
+
+        font-size: 8px;
+        letter-spacing: 1px;
+
+    }
+
+    .dg-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .dg-sidebar {
+
+        border-left: 0;
+
+        border-top: 1px solid var(--dg-border);
+
+        padding: 18px 14px;
+
+    }
+
+    #dg-locations {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+
+    }
+
+    .dg-location {
+
+        padding: 12px 8px;
+
+        min-height: 76px;
+
+    }
+
+    .dg-location strong {
+
+        font-size: 11px;
+
+        gap: 4px;
+
+    }
+
+    .dg-location small {
+
+        font-size: 8px;
+
+        letter-spacing: 0;
+
+        margin-top: 8px;
+
+    }
+
+    .dg-overlay {
+
+        top: 14px;
+        left: 12px;
+
+    }
+
+    .dg-overlay p {
+
+        font-size: 8px;
+
+    }
+
+    .dg-controls {
+
+        flex-wrap: wrap;
+
+        padding: 14px;
+
+    }
+
+    .dg-instructions {
+
+        font-size: 8px;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .dg-system {
+
+        --dg-globe-height: 340px;
+
+    }
+
+    .dg-header :is(h1, h3) {
+
+        font-size: 18px;
+
+    }
+
+    .dg-status {
+
+        letter-spacing: 0;
+
+    }
+
+    .dg-location strong {
+
+        font-size: 10px;
+
+    }
+
+    .dg-marker-name {
+
+        font-size: 8px;
+
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dg-status-dot,
+    .dg-marker-ring {
+
+        animation: none;
+
+    }
+
+    .dg-system button {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   TRUSTED BY — GLOBAL GLOBE INTEGRATION
+===================================================== */
+
+.trustedby-reach .dg-system {
+
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    isolation: isolate;
+
+    color: var(--dg-text);
+
+    background: var(--dg-panel);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+/* Restore spacing after scoped reset */
+
+.dg-system .dg-eyebrow {
+
+    margin-bottom: 12px;
+
+}
+
+.dg-system .dg-sidebar-title {
+
+    margin-bottom: 22px;
+
+}
+
+.dg-system .dg-details h2 {
+
+    margin-bottom: 12px;
+
+}
+
+.dg-system .dg-details .dg-detail-coordinate {
+
+    margin-top: 18px;
+
+}
+
+
+/* Desktop globe height */
+
+@media (min-width: 1101px) {
+
+    .trustedby-reach .dg-system {
+
+        --dg-globe-height:
+            clamp(520px, 48vw, 760px);
+
+    }
+
+}
+
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .trustedby-reach .dg-system {
+
+        --dg-globe-height: 520px;
+
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .trustedby-reach .dg-system {
+
+        --dg-globe-height: 420px;
+
+        border-radius: 8px;
+
+    }
+
+}
+
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+
+    .trustedby-reach .dg-system {
+
+        --dg-globe-height: 340px;
+
+    }
+
+    .dg-system .dg-location strong {
+
+        overflow-wrap: anywhere;
+
+    }
+
+}
+
+
+/* =====================================================
+   DG SYSTEM — COMPACT VIEWPORT LAYOUT
+===================================================== */
+
+
+/* Overall system dimensions */
+
+.trustedby-reach .dg-system {
+
+    width: 90%;
+
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    --dg-globe-height: clamp(
+        300px,
+        calc(100dvh - 245px),
+        560px
+    );
+
+}
+
+
+/* =====================================================
+   COMPACT HEADER
+===================================================== */
+
+.dg-system .dg-header {
+
+    min-height: 76px;
+
+    padding: 16px 24px;
+
+}
+
+.dg-system .dg-eyebrow {
+
+    font-size: 9px;
+
+    margin-bottom: 8px;
+
+    letter-spacing: 2.5px;
+
+}
+
+.dg-system .dg-header :is(h1, h3) {
+
+    font-size: clamp(18px, 1.7vw, 25px);
+
+}
+
+
+/* =====================================================
+   MAIN GLOBE LAYOUT
+===================================================== */
+
+.dg-system .dg-layout {
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        250px;
+
+}
+
+.dg-system .dg-viewport {
+
+    height: var(--dg-globe-height);
+
+    min-height: 0;
+
+}
+
+
+/* =====================================================
+   COMPACT SIDEBAR
+===================================================== */
+
+.dg-system .dg-sidebar {
+
+    height: var(--dg-globe-height);
+
+    padding: 18px 16px;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #40513a transparent;
+
+}
+
+.dg-system .dg-sidebar-title {
+
+    font-size: 9px;
+
+    margin-bottom: 16px;
+
+}
+
+.dg-system #dg-locations {
+
+    gap: 8px;
+
+}
+
+
+/* Location cards */
+
+.dg-system .dg-location {
+
+    min-height: 68px;
+
+    padding: 12px;
+
+}
+
+.dg-system .dg-location strong {
+
+    font-size: 13px;
+
+}
+
+.dg-system .dg-location small {
+
+    margin-top: 8px;
+
+    font-size: 9px;
+
+}
+
+
+/* Location address */
+
+.dg-system .dg-details {
+
+    margin-top: 18px;
+
+    padding-top: 16px;
+
+    font-size: 11px;
+
+    line-height: 1.65;
+
+}
+
+.dg-system .dg-details h2 {
+
+    font-size: 16px;
+
+    margin-bottom: 8px;
+
+}
+
+.dg-system .dg-details .dg-detail-coordinate {
+
+    margin-top: 12px;
+
+    font-size: 9px;
+
+}
+
+
+/* =====================================================
+   COMPACT BOTTOM CONTROLS
+===================================================== */
+
+.dg-system .dg-controls {
+
+    padding: 10px 18px;
+
+    gap: 12px;
+
+}
+
+.dg-system .dg-instructions {
+
+    font-size: 9px;
+
+}
+
+.dg-system .dg-control-buttons button {
+
+    min-height: 32px;
+
+    padding: 8px 12px;
+
+    font-size: 10px;
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .trustedby-reach .dg-system {
+
+        width: 100%;
+
+        --dg-globe-height: clamp(
+            300px,
+            calc(100dvh - 245px),
+            480px
+        );
+
+    }
+
+    .dg-system .dg-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            220px;
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .trustedby-reach .dg-system {
+
+        width: 100%;
+
+        --dg-globe-height: 360px;
+
+    }
+
+    .dg-system .dg-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .dg-system .dg-sidebar {
+
+        height: auto;
+
+        overflow-y: visible;
+
+    }
+
+    .dg-system .dg-header {
+
+        padding: 14px;
+
+        min-height: 70px;
+
+    }
+
+    .dg-system .dg-location {
+
+        min-height: 65px;
+
+        padding: 10px 6px;
+
+    }
+
+    .dg-system .dg-location strong {
+
+        font-size: 11px;
+
+    }
+
+    .dg-system .dg-location small {
+
+        font-size: 8px;
+
+    }
+
+    .dg-system .dg-controls {
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .trustedby-reach .dg-system {
+
+        --dg-globe-height: 300px;
+
+    }
+
+    .dg-system .dg-header :is(h1, h3) {
+
+        font-size: 17px;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   DG SYSTEM V1.1 — TACTICAL VISUAL ENHANCEMENT
+===================================================== */
+
+.dg-system .dg-viewport {
+
+    background:
+
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(62, 93, 48, .25) 0%,
+            rgba(28, 48, 30, .18) 30%,
+            rgba(11, 21, 14, .6) 60%,
+            #080e0a 100%
+        );
+
+}
+
+
+/* Subtle tactical background grid */
+
+.dg-system .dg-viewport::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        linear-gradient(
+            rgba(138, 148, 96, .035) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(138, 148, 96, .035) 1px,
+            transparent 1px
+        );
+
+    background-size: 42px 42px;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+
+/* Keep globe above decorative background */
+
+.dg-system #dg-globe {
+
+    z-index: 1;
+
+}
+
+
+/* Improved corner information */
+
+.dg-system .dg-overlay {
+
+    border-left: 2px solid #536b43;
+
+    padding-left: 12px;
+
+}
+
+.dg-system .dg-overlay p {
+
+    color: #91a589;
+
+}
+
+
+/* Coordinate display */
+
+.dg-system .dg-coordinates {
+
+    padding: 8px 12px;
+
+    border: 1px solid rgba(138, 148, 96, .20);
+
+    background: rgba(8, 14, 10, .65);
+
+    border-radius: 3px;
+
+    color: #a3bd88;
+
+}
+
+
+/* Location marker visibility */
+
+.dg-system .dg-marker-core {
+
+    box-shadow:
+
+        0 0 5px #e5ffcc,
+        0 0 12px #a8d675,
+        0 0 22px #789b54;
+
+}
+
+.dg-system .dg-marker-name {
+
+    color: #deebce;
+
+    text-shadow:
+
+        0 0 5px #a8d675,
+        0 0 12px #789b54;
+
+}
+
+
+
+/* =====================================================
+   DELLA GLOBAL INTERACTIVE SYSTEM
+   VERSION 1.2 — ATMOSPHERIC RADAR SYSTEM
+===================================================== */
+
+
+/* =====================================================
+   RADAR SYSTEM CONFIGURATION
+===================================================== */
+
+.dg-system .dg-radar-system {
+
+    --dg-radar-size: 420px;
+
+    --dg-radar-color: 163, 189, 136;
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: var(--dg-radar-size);
+    height: var(--dg-radar-size);
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    opacity: 0;
+
+    transition: opacity 1.2s ease;
+
+}
+
+.dg-system .dg-radar-system.is-ready {
+
+    opacity: 1;
+
+}
+
+
+/* Keep the interactive globe above the radar layer */
+
+.dg-system #dg-globe {
+
+    z-index: 2;
+
+}
+
+
+/* =====================================================
+   BASE RADAR RING
+===================================================== */
+
+.dg-radar-ring {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   RING 01 — INNER ATMOSPHERIC OUTLINE
+===================================================== */
+
+.dg-radar-ring-1 {
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid
+        rgba(var(--dg-radar-color), .32);
+
+    box-shadow:
+
+        0 0 12px
+        rgba(var(--dg-radar-color), .10),
+
+        inset 0 0 12px
+        rgba(var(--dg-radar-color), .05);
+
+}
+
+
+/* =====================================================
+   RING 02 — SECONDARY ORBIT
+===================================================== */
+
+.dg-radar-ring-2 {
+
+    width: 105%;
+    height: 105%;
+
+    border: 1px solid
+        rgba(var(--dg-radar-color), .14);
+
+}
+
+
+/* =====================================================
+   RING 03 — ROTATING DASHED ORBIT
+===================================================== */
+
+.dg-radar-ring-3 {
+
+    width: 110%;
+    height: 110%;
+
+    border: 1px dashed
+        rgba(var(--dg-radar-color), .28);
+
+    animation:
+
+        dg-radar-clockwise
+        90s linear infinite;
+
+}
+
+
+/* =====================================================
+   RING 04 — SEGMENTED ORBIT
+===================================================== */
+
+.dg-radar-ring-4 {
+
+    width: 115%;
+    height: 115%;
+
+    border: 1px solid transparent;
+
+    border-top-color:
+        rgba(var(--dg-radar-color), .45);
+
+    border-bottom-color:
+        rgba(var(--dg-radar-color), .22);
+
+    animation:
+
+        dg-radar-counterclockwise
+        65s linear infinite;
+
+}
+
+
+/* =====================================================
+   RING 05 — OUTERMOST TACTICAL ORBIT
+===================================================== */
+
+.dg-radar-ring-5 {
+
+    width: 120%;
+    height: 120%;
+
+    border: 1px dotted
+        rgba(var(--dg-radar-color), .18);
+
+    animation:
+
+        dg-radar-clockwise
+        120s linear infinite;
+
+}
+
+
+/* =====================================================
+   RADAR ROTATION ANIMATIONS
+===================================================== */
+
+@keyframes dg-radar-clockwise {
+
+    from {
+
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+
+    }
+
+}
+
+@keyframes dg-radar-counterclockwise {
+
+    from {
+
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+
+    }
+
+    to {
+
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   COMPASS RING
+===================================================== */
+
+.dg-radar-compass {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 116%;
+    height: 116%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    animation:
+
+        dg-radar-counterclockwise
+        150s linear infinite;
+
+}
+
+.dg-radar-compass span {
+
+    position: absolute;
+
+    background:
+
+        rgba(var(--dg-radar-color), .60);
+
+    box-shadow:
+
+        0 0 8px
+        rgba(var(--dg-radar-color), .18);
+
+}
+
+
+/* NORTH */
+
+.dg-radar-north {
+
+    top: 0;
+    left: 50%;
+
+    width: 1px;
+    height: 10px;
+
+    transform: translateX(-50%);
+
+}
+
+
+/* EAST */
+
+.dg-radar-east {
+
+    top: 50%;
+    right: 0;
+
+    width: 10px;
+    height: 1px;
+
+    transform: translateY(-50%);
+
+}
+
+
+/* SOUTH */
+
+.dg-radar-south {
+
+    bottom: 0;
+    left: 50%;
+
+    width: 1px;
+    height: 10px;
+
+    transform: translateX(-50%);
+
+}
+
+
+/* WEST */
+
+.dg-radar-west {
+
+    top: 50%;
+    left: 0;
+
+    width: 10px;
+    height: 1px;
+
+    transform: translateY(-50%);
+
+}
+
+
+/* =====================================================
+   ATMOSPHERIC RADAR SWEEP
+===================================================== */
+
+.dg-radar-sweep {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 118%;
+    height: 118%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+
+        conic-gradient(
+
+            from 0deg,
+
+            transparent 0deg,
+
+            transparent 315deg,
+
+            rgba(var(--dg-radar-color), .02)
+                335deg,
+
+            rgba(var(--dg-radar-color), .09)
+                358deg,
+
+            transparent 360deg
+
+        );
+
+    mask-image:
+
+        radial-gradient(
+
+            circle,
+
+            transparent 0%,
+
+            transparent 42%,
+
+            #000 44%,
+
+            #000 68%,
+
+            transparent 71%
+
+        );
+
+    animation:
+
+        dg-radar-clockwise
+        20s linear infinite;
+
+}
+
+
+/* =====================================================
+   PAUSE WHEN OUTSIDE VIEWPORT
+===================================================== */
+
+.dg-radar-system.is-suspended * {
+
+    animation-play-state: paused;
+
+}
+
+
+/* =====================================================
+   MOBILE OPTIMIZATION
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .dg-radar-ring-5 {
+
+        display: none;
+
+    }
+
+    .dg-radar-compass span {
+
+        opacity: .7;
+
+    }
+
+    .dg-radar-sweep {
+
+        opacity: .65;
+
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dg-radar-system * {
+
+        animation: none !important;
+
+    }
+
+    .dg-radar-system {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   V1.3 — ADVANCED LOCATION SIGNAL MARKERS
+===================================================== */
+
+.dg-system .dg-marker {
+
+    width: 26px;
+
+    height: 26px;
+
+}
+
+
+/* Concentrated luminous marker core */
+
+.dg-system .dg-marker-core {
+
+    inset: 9px;
+
+    background: #edffdc;
+
+    box-shadow:
+
+        0 0 4px #ffffff,
+
+        0 0 8px #d4f5b0,
+
+        0 0 16px #a8d675,
+
+        0 0 26px rgba(168, 214, 117, .55);
+
+}
+
+
+/* Primary signal ring */
+
+.dg-system .dg-marker-ring {
+
+    inset: 3px;
+
+    border: 1px solid
+
+        rgba(212, 245, 176, .85);
+
+    animation:
+
+        dg-advanced-signal
+
+        2.4s ease-out infinite;
+
+}
+
+
+/* Secondary signal ring */
+
+.dg-system .dg-marker::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border: 1px solid
+
+        rgba(168, 214, 117, .45);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation:
+
+        dg-advanced-signal
+
+        2.4s ease-out infinite .8s;
+
+}
+
+
+/* Signal propagation */
+
+@keyframes dg-advanced-signal {
+
+    0% {
+
+        transform: scale(.55);
+
+        opacity: 1;
+
+    }
+
+    80% {
+
+        transform: scale(1.65);
+
+        opacity: 0;
+
+    }
+
+    100% {
+
+        transform: scale(1.65);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* Active location core */
+
+.dg-system .dg-marker.active .dg-marker-core {
+
+    background: #ffffff;
+
+    box-shadow:
+
+        0 0 5px #ffffff,
+
+        0 0 12px #ffffff,
+
+        0 0 22px #d4f5b0,
+
+        0 0 34px rgba(168, 214, 117, .75);
+
+}
+
+
+/* Location label */
+
+.dg-system .dg-marker-name {
+
+    left: 30px;
+
+    top: 7px;
+
+    font-size: 9px;
+
+    font-weight: 500;
+
+    letter-spacing: 1px;
+
+    color: #dcebcf;
+
+    text-shadow:
+
+        0 0 4px #080e0a,
+
+        0 0 8px rgba(168, 214, 117, .65);
+
+}
+
+
+.dg-system .dg-marker.active .dg-marker-name {
+
+    color: #ffffff;
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dg-system .dg-marker-ring,
+
+    .dg-system .dg-marker::after {
+
+        animation: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   V2.0 — GLOBE VISUALIZATION SELECTOR
+===================================================== */
+
+.dg-system .dg-view-selector {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 4px;
+
+    background: #080e0a;
+
+    border: 1px solid #303d32;
+    border-radius: 6px;
+
+}
+
+
+/* =====================================================
+   VISUALIZATION BUTTON
+===================================================== */
+
+.dg-system .dg-view-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 34px;
+
+    padding: 8px 12px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    color: #91a589;
+
+    font-family: inherit;
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: .8px;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+
+}
+
+
+/* Button icons */
+
+.dg-system .dg-view-button
+.material-symbols-outlined {
+
+    font-size: 17px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+}
+
+
+/* Hover state */
+
+.dg-system .dg-view-button:not(:disabled):hover {
+
+    background: #1c2b1e;
+
+    border-color: #40513a;
+
+    color: #d4f5b0;
+
+}
+
+
+/* Selected visualization */
+
+.dg-system .dg-view-button.active {
+
+    background: #293d25;
+
+    border-color: #829962;
+
+    color: #d4f5b0;
+
+    box-shadow:
+        inset 0 0 12px rgba(168, 214, 117, .06),
+        0 0 8px rgba(168, 214, 117, .08);
+
+}
+
+
+/* Disabled / coming soon */
+
+.dg-system .dg-view-button:disabled {
+
+    opacity: .35;
+
+    cursor: not-allowed;
+
+}
+
+
+/* Loading state */
+
+.dg-system .dg-view-button.is-loading {
+
+    opacity: .65;
+
+    cursor: progress;
+
+}
+
+
+/* =====================================================
+   RESPONSIVE SELECTOR
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .dg-system .dg-header {
+
+        flex-wrap: wrap;
+
+    }
+
+    .dg-system .dg-view-selector {
+
+        order: 3;
+
+        width: 100%;
+
+    }
+
+    .dg-system .dg-view-button {
+
+        flex: 1;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .dg-system .dg-view-selector {
+
+        gap: 2px;
+
+        padding: 3px;
+
+    }
+
+    .dg-system .dg-view-button {
+
+        flex-direction: column;
+
+        gap: 5px;
+
+        padding: 7px 4px;
+
+        font-size: 7px;
+
+        letter-spacing: .3px;
+
+    }
+
+    .dg-system .dg-view-button
+    .material-symbols-outlined {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dg-system .dg-view-button {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* =====================================================
+   V2.0 — NIGHT VIEW ENVIRONMENT
+===================================================== */
+
+.dg-system[data-view="night"] .dg-viewport {
+
+    background: radial-gradient(
+
+        ellipse at center,
+
+        #111b2a 0%,
+
+        #080f19 40%,
+
+        #05090e 75%
+
+    );
+
+}
+
+
+.dg-system[data-view="night"] .dg-overlay {
+
+    border-left-color: #496b9b;
+
+}
+
+
+.dg-system[data-view="night"] .dg-overlay p {
+
+    color: #8ca1b9;
+
+}
+
+
+.dg-system[data-view="night"] .dg-coordinates {
+
+    background: rgba(5, 9, 14, .75);
+
+    border-color: rgba(73, 107, 155, .35);
+
+    color: #8ca1b9;
+
+}
+
+
+.dg-system[data-view="night"] .dg-radar-system {
+
+    --dg-radar-color: 100, 130, 173;
+
+}
+
+
+/* =====================================================
+   V2.1.1 — ADAPTIVE NIGHT VIEW REFINEMENT
+===================================================== */
+
+
+/* =====================================================
+   NIGHT VIEW COLOR VARIABLES
+===================================================== */
+
+.dg-system[data-view="night"] {
+
+    --dg-night-accent: #a8deff;
+
+    --dg-night-active: #eaf7ff;
+
+    --dg-night-glow: 168, 222, 255;
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW BACKGROUND
+===================================================== */
+
+.dg-system[data-view="night"] .dg-viewport {
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 50%,
+
+            #16263c 0%,
+
+            #0b1524 35%,
+
+            #080f19 60%,
+
+            #050911 100%
+
+        );
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW LOCATION CORE
+===================================================== */
+
+.dg-system[data-view="night"] .dg-marker-core {
+
+    background: #eaf7ff;
+
+    box-shadow:
+
+        0 0 4px #ffffff,
+
+        0 0 8px #a8deff,
+
+        0 0 16px #79bfff,
+
+        0 0 26px rgba(121, 191, 255, .55);
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW SIGNAL RINGS
+===================================================== */
+
+.dg-system[data-view="night"] .dg-marker-ring {
+
+    border-color:
+
+        rgba(168, 222, 255, .85);
+
+}
+
+
+.dg-system[data-view="night"] .dg-marker::after {
+
+    border-color:
+
+        rgba(168, 222, 255, .45);
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW LOCATION LABELS
+===================================================== */
+
+.dg-system[data-view="night"] .dg-marker-name {
+
+    color: #dceeff;
+
+    text-shadow:
+
+        0 0 4px #050911,
+
+        0 0 8px rgba(168, 222, 255, .60);
+
+}
+
+
+/* =====================================================
+   ACTIVE NIGHT VIEW LOCATION
+===================================================== */
+
+.dg-system[data-view="night"]
+
+.dg-marker.active .dg-marker-core {
+
+    background: #ffffff;
+
+    box-shadow:
+
+        0 0 5px #ffffff,
+
+        0 0 12px #ffffff,
+
+        0 0 22px #a8deff,
+
+        0 0 34px rgba(121, 191, 255, .75);
+
+}
+
+
+.dg-system[data-view="night"]
+
+.dg-marker.active .dg-marker-name {
+
+    color: #ffffff;
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW ATMOSPHERIC RADAR RINGS
+===================================================== */
+
+.dg-system[data-view="night"] .dg-radar-system {
+
+    --dg-radar-color: 120, 164, 220;
+
+}
+
+
+/* Inner orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-1 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .45);
+
+
+    box-shadow:
+
+        0 0 14px
+
+        rgba(var(--dg-radar-color), .14),
+
+        inset 0 0 12px
+
+        rgba(var(--dg-radar-color), .07);
+
+}
+
+
+/* Secondary orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-2 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .22);
+
+}
+
+
+/* Rotating dashed orbit */
+
+.dg-system[data-view="night"] .dg-radar-ring-3 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .35);
+
+}
+
+
+/* Segmented orbit */
+
+.dg-system[data-view="night"] .dg-radar-ring-4 {
+
+    border-top-color:
+
+        rgba(var(--dg-radar-color), .55);
+
+
+    border-bottom-color:
+
+        rgba(var(--dg-radar-color), .30);
+
+}
+
+
+/* Outermost orbit */
+
+.dg-system[data-view="night"] .dg-radar-ring-5 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .24);
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW INFORMATION OVERLAY
+===================================================== */
+
+.dg-system[data-view="night"] .dg-overlay {
+
+    border-left-color: #6699dd;
+
+}
+
+
+.dg-system[data-view="night"] .dg-overlay p {
+
+    color: #a5bbd5;
+
+}
+
+
+.dg-system[data-view="night"] .dg-coordinates {
+
+    color: #a5bbd5;
+
+    border-color:
+
+        rgba(102, 153, 221, .35);
+
+    background:
+
+        rgba(5, 9, 17, .75);
+
+}
+
+
+/* =====================================================
+   NIGHT VIEW — ACTIVE LOCATION CARD
+===================================================== */
+
+.dg-system[data-view="night"] .dg-location.active {
+
+    background: #182638;
+
+    border-color: #6699dd;
+
+}
+
+
+.dg-system[data-view="night"] .dg-location strong::before {
+
+    color: #a8deff;
+
+}
+
+
+.dg-system[data-view="night"] .dg-location:hover {
+
+    background: #172331;
+
+    border-color: #496b9b;
+
+}
+
+
+/* =====================================================
+   V2.2 — ADAPTIVE SATELLITE VIEW REFINEMENT
+===================================================== */
+
+
+/* =====================================================
+   SATELLITE VIEW COLOR VARIABLES
+===================================================== */
+
+.dg-system[data-view="satellite"] {
+
+    --dg-satellite-accent: #86caff;
+
+    --dg-satellite-active: #eaf7ff;
+
+    --dg-satellite-glow: 134, 202, 255;
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW BACKGROUND
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-viewport {
+
+    background:
+
+        radial-gradient(
+
+            ellipse at 50% 50%,
+
+            #172c42 0%,
+
+            #0d1c2d 35%,
+
+            #080f19 60%,
+
+            #050911 100%
+
+        );
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW LOCATION CORE
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-marker-core {
+
+    background: #eaf7ff;
+
+    box-shadow:
+
+        0 0 4px #ffffff,
+
+        0 0 8px #86caff,
+
+        0 0 16px #79bfff,
+
+        0 0 26px rgba(121, 191, 255, .55);
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW SIGNAL RINGS
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-marker-ring {
+
+    border-color:
+
+        rgba(134, 202, 255, .85);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-marker::after {
+
+    border-color:
+
+        rgba(134, 202, 255, .45);
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW LOCATION LABELS
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-marker-name {
+
+    color: #dceeff;
+
+    text-shadow:
+
+        0 0 4px #050911,
+
+        0 0 8px rgba(134, 202, 255, .60);
+
+}
+
+
+/* =====================================================
+   ACTIVE SATELLITE VIEW LOCATION
+===================================================== */
+
+.dg-system[data-view="satellite"]
+
+.dg-marker.active .dg-marker-core {
+
+    background: #ffffff;
+
+    box-shadow:
+
+        0 0 5px #ffffff,
+
+        0 0 12px #ffffff,
+
+        0 0 22px #86caff,
+
+        0 0 34px rgba(121, 191, 255, .75);
+
+}
+
+
+.dg-system[data-view="satellite"]
+
+.dg-marker.active .dg-marker-name {
+
+    color: #ffffff;
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW ATMOSPHERIC RADAR RINGS
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-radar-system {
+
+    --dg-radar-color: 120, 164, 220;
+
+}
+
+
+/* Inner orbital ring */
+
+.dg-system[data-view="satellite"] .dg-radar-ring-1 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .45);
+
+
+    box-shadow:
+
+        0 0 14px
+
+        rgba(var(--dg-radar-color), .14),
+
+        inset 0 0 12px
+
+        rgba(var(--dg-radar-color), .07);
+
+}
+
+
+/* Secondary orbital ring */
+
+.dg-system[data-view="satellite"] .dg-radar-ring-2 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .22);
+
+}
+
+
+/* Rotating dashed orbit */
+
+.dg-system[data-view="satellite"] .dg-radar-ring-3 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .35);
+
+}
+
+
+/* Segmented orbit */
+
+.dg-system[data-view="satellite"] .dg-radar-ring-4 {
+
+    border-top-color:
+
+        rgba(var(--dg-radar-color), .55);
+
+
+    border-bottom-color:
+
+        rgba(var(--dg-radar-color), .30);
+
+}
+
+
+/* Outermost orbit */
+
+.dg-system[data-view="satellite"] .dg-radar-ring-5 {
+
+    border-color:
+
+        rgba(var(--dg-radar-color), .24);
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW INFORMATION OVERLAY
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-overlay {
+
+    border-left-color: #6699dd;
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-overlay p {
+
+    color: #a5bbd5;
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-coordinates {
+
+    color: #a5bbd5;
+
+    border-color:
+
+        rgba(102, 153, 221, .35);
+
+    background:
+
+        rgba(5, 9, 17, .75);
+
+}
+
+
+/* =====================================================
+   SATELLITE VIEW — ACTIVE LOCATION CARD
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-location.active {
+
+    background: #182638;
+
+    border-color: #6699dd;
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-location strong::before {
+
+    color: #86caff;
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-location:hover {
+
+    background: #172331;
+
+    border-color: #496b9b;
+
+}
+
+.dg-system[data-view="satellite"] .dg-view-button.active {
+    background: #182e45;
+    border-color: #6699dd;
+    color: #dceeff;
+}
+
+
+/* =====================================================
+   V2.2.1 — SATELLITE ENVIRONMENT REFINEMENT
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-viewport {
+
+    background: radial-gradient(
+
+        ellipse at 50% 50%,
+
+        #14263a 0%,
+
+        #0c1725 30%,
+
+        #080f19 55%,
+
+        #05090f 100%
+
+    );
+
+}
+
+
+/* =====================================================
+   SUBTLE SATELLITE ORBITAL RINGS
+===================================================== */
+
+.dg-system[data-view="satellite"] .dg-radar-system {
+
+    --dg-radar-color: 110, 155, 210;
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-ring-1 {
+
+    border-color: rgba(var(--dg-radar-color), .28);
+
+    box-shadow:
+
+        0 0 10px rgba(var(--dg-radar-color), .08);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-ring-2 {
+
+    border-color: rgba(var(--dg-radar-color), .12);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-ring-3 {
+
+    border-color: rgba(var(--dg-radar-color), .22);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-ring-4 {
+
+    border-top-color:
+
+        rgba(var(--dg-radar-color), .32);
+
+    border-bottom-color:
+
+        rgba(var(--dg-radar-color), .15);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-ring-5 {
+
+    border-color: rgba(var(--dg-radar-color), .12);
+
+}
+
+
+.dg-system[data-view="satellite"] .dg-radar-sweep {
+
+    opacity: .4;
+
+}
+
+/* =====================================================
+   V2.2.2 — NIGHT VIEW BLACKOUT ENVIRONMENT
+===================================================== */
+
+/* Completely black viewport */
+
+.dg-system[data-view="night"] .dg-viewport {
+
+    background: #000000;
+
+}
+
+
+/* Remove background grid */
+
+.dg-system[data-view="night"] .dg-viewport::before {
+
+    display: none;
+
+}
+
+
+/* Maintain transparent WebGL background */
+
+.dg-system[data-view="night"] #dg-globe {
+
+    background: transparent;
+
+}
+
+
+/* Reduce atmospheric radar visibility */
+
+.dg-system[data-view="night"] .dg-radar-system {
+
+    --dg-radar-color: 100, 140, 195;
+
+}
+
+
+/* Subtle inner orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-1 {
+
+    border-color: rgba(var(--dg-radar-color), .12);
+
+    box-shadow: none;
+
+}
+
+
+/* Secondary orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-2 {
+
+    border-color: rgba(var(--dg-radar-color), .06);
+
+}
+
+
+/* Dashed orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-3 {
+
+    border-color: rgba(var(--dg-radar-color), .10);
+
+}
+
+
+/* Segmented orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-4 {
+
+    border-top-color:
+        rgba(var(--dg-radar-color), .15);
+
+    border-bottom-color:
+        rgba(var(--dg-radar-color), .08);
+
+}
+
+
+/* Outermost orbital ring */
+
+.dg-system[data-view="night"] .dg-radar-ring-5 {
+
+    border-color: rgba(var(--dg-radar-color), .05);
+
+}
+
+
+/* Remove atmospheric radar sweep */
+
+.dg-system[data-view="night"] .dg-radar-sweep {
+
+    display: none;
+
+}
+
+
+/* Reduce compass visibility */
+
+.dg-system[data-view="night"] .dg-radar-compass {
+
+    opacity: .25;
+
+}
+
+
+/* Black coordinate display */
+
+.dg-system[data-view="night"] .dg-coordinates {
+
+    background: #000000;
+
+}
+
+
+/* Adaptive Night View button */
+
+.dg-system[data-view="night"] .dg-view-button.active {
+
+    background: #142337;
+
+    border-color: #6699dd;
+
+    color: #dceeff;
+
+    box-shadow:
+        0 0 10px rgba(102, 153, 221, .12);
+
+}
+
+/* =====================================================
+   GLOBAL NETWORK — EXPANDED LOCATION DIRECTORY
+===================================================== */
+
+.dg-system .dg-sidebar {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #40513a transparent;
+}
+
+.dg-system #dg-locations {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dg-system .dg-location {
+    min-height: 54px;
+    padding: 10px 12px;
+}
+
+.dg-system .dg-location strong {
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.dg-system .dg-location small {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dg-system .dg-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.dg-system .dg-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.dg-system .dg-sidebar::-webkit-scrollbar-thumb {
+    background: #40513a;
+    border-radius: 8px;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 768px) {
+
+    .dg-system #dg-locations {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .dg-system .dg-location {
+        min-height: 62px;
+        padding: 9px;
+    }
+
+    .dg-system .dg-location strong {
+        font-size: 11px;
+    }
+
+    .dg-system .dg-location small {
+        font-size: 8px;
+    }
+
+}

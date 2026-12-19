@@ -151,6 +151,8 @@
 
                 noResults.textContent =
                     "NO ENGAGEMENTS FOUND.";
+                noResults.dataset.i18n = "common.none";
+                window.dellaI18n?.applyTranslations(noResults);
 
 
                 noResults.hidden = true;
@@ -276,7 +278,7 @@
 
                 const query =
                     normalizeText(
-                        searchInput.value
+                        searchInput.value.slice(0, 256)
                     );
 
 

@@ -272,78 +272,28 @@ img {
 }
 
 .dropdown-categories li:hover .icon-plus,
-.consumer-col li:hover .icon-plus,
-.company-col li:hover .icon-plus {
+.company-col li:hover .icon-plus  {
     opacity: 0;
     transform: rotate(180deg);
 }
 
 .dropdown-categories li:hover .icon-minus,
-.consumer-col li:hover .icon-minus,
-.company-col li:hover .icon-minus {
+.company-col li:hover .icon-minus  {
     opacity: 1;
     transform: rotate(0);
 }
 
 
-/* =========================================================
-   CONSUMER DROPDOWN
-========================================================= */
 
-.consumer-dropdown {
-    gap: 32px;
-    padding: 44px 32px;
-    background: #101010;
-}
 
-.consumer-col {
-    flex: 1;
-}
 
-.consumer-col h4 {
-    margin-bottom: 10px;
-    color: #fff;
-    font-size: 13px;
-}
 
-.consumer-col p {
-    margin-bottom: 20px;
-    color: #999;
-    font-size: 11px;
-    line-height: 1.5;
-}
 
-.consumer-col ul {
-    list-style: none;
-}
 
-.consumer-col li {
-    margin-bottom: 5px;
-    font-size: 14px;
-}
 
-.consumer-col li > a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #fff;
-    text-decoration: none;
-}
 
-.consumer-col li > a:hover {
-    color: #888;
-}
 
-.consumer-separator {
-    width: 1px;
-    margin: 0 16px;
-    background: #343434;
-}
 
-.toro {
-    color: #f00;
-    font-weight: 700;
-}
 
 
 /* =========================================================
@@ -1821,4 +1771,52 @@ html.reveal-ready .contact-detail.scroll-reveal {
     html.reveal-ready .footer-columns.scroll-reveal {
         --reveal-delay: 0ms !important;
     }
+}
+
+
+/* INTERNATIONAL BUSINESS DEVELOPMENT */
+.contact-international {
+    padding: clamp(75px, 6vw, 110px) clamp(28px, 5vw, 80px);
+    background: #0b0d08;
+    border-bottom: 1px solid #262626;
+}
+.contact-international-heading { max-width: 1000px; margin-bottom: 48px; }
+.contact-international-heading h2 {
+    font-size: clamp(36px, 4.4vw, 74px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    margin-bottom: 24px;
+}
+.contact-regional-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1150px) {
+    .contact-regional-grid { grid-template-columns: 1fr; }
+}
+.contact-regional-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(24px, 3vw, 44px);
+    background: #10120e;
+    border: 1px solid #34382b;
+}
+.contact-region { color: #9aa654; font-size: 13px; font-weight: 600; letter-spacing: 1px; white-space: nowrap; }
+.contact-regional-card h3 { font-size: clamp(25px, 2.3vw, 40px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin-bottom: 12px; }
+.contact-regional-role { color: #b0b0b0; font-size: 16px; line-height: 1.55; margin-bottom: 20px; }
+.contact-regional-email { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #34382b; padding-top: 20px; margin-top: auto; color: #fff; text-decoration: none; font-size: 16px; transition: color .25s ease; }
+.contact-regional-email > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.contact-regional-email .material-icons { flex-shrink: 0; font-size: 20px; transition: transform .25s ease; }
+.contact-regional-email:hover, .contact-regional-email:focus-visible { color: #9aa654; }
+.contact-regional-email:hover .material-icons { transform: translate(3px, -3px); }
+.contact-regional-email:focus-visible { outline: 2px solid #9aa654; outline-offset: 5px; }
+@media (max-width: 768px) {
+    .contact-international { padding: 58px 20px; }
+    .contact-international-heading { margin-bottom: 32px; }
+    .contact-regional-grid { grid-template-columns: 1fr; gap: 16px; }
+    .contact-regional-email { font-size: 15px; }
+    html.reveal-ready .contact-regional-card.scroll-reveal { --reveal-delay: 0ms !important; }
+}
+@media (max-width: 480px) {
+    .contact-international { padding-inline: 16px; }
+    .contact-regional-card { padding: 20px; }
 }

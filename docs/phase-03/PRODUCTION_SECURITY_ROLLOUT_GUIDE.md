@@ -1,0 +1,13 @@
+# Future rollout only
+
+1. Obtain approval and first resolve the public release blockers. In cPanel Backup or Backup Wizard export files and any WordPress database. Save privately and restore both to an isolated staging location. Verify pages, links and recovery time.
+2. In File Manager enable Show Hidden Files. Download a dated copy of each relevant .htaccess and record permissions, inherited policies, existing redirects and the exact current release. Keep backups outside public_html.
+3. In Domains record document roots for both names. Identify wp-config.php by filename only, wp-admin, wp-content, WordPress rewrite boundaries and business routes. Confirm where the static directory and service-worker scope can safely live. Do not share credentials.
+4. Ask the provider to verify Apache version, module and override support, TLS renewal, proxy rules and the private [proposal](APACHE_HARDENING_PROPOSAL.md). Obtain a configuration test and recovery access.
+5. On isolated staging test the approved static package with matching MIME mappings, directory indexes disabled and no development artifacts. Check 206 range responses, .well-known, forms, WordPress routes, existing embeds, offline updates and device playback.
+6. Configure a private, minimized reporting endpoint and retention policy. Start with CSP report-only. Verify the browser receives a single expected policy. Do not publish the local test receiver.
+7. Review reports on representative pages and browsers. Trace each required resource to an owner. Resolve legitimate failures narrowly and repeat the tests. Separate deliberate tests and extension noise.
+8. With approval activate nosniff after MIME verification, then referrer and permissions policies. Confirm embedding requirements before frame restrictions. Gate HSTS separately on verified HTTPS continuity. Keep cross-origin isolation off.
+9. After explicit enforcement approval replace the report-only name with Content-Security-Policy in both static document scopes and their corresponding unset lines. Verify reporting destinations. Keep a known-good rollback ready.
+10. Repeat language, assistant, search, media, service worker, contact, navigation and regression checks. Verify actual response headers and monitor errors and cache behavior.
+11. On failure restore the previous file, permissions and release. Recheck redirects, responses and WP routes. Have the provider reverse only approved cache changes. For HSTS return max-age=0 over valid HTTPS and maintain HTTPS while prior clients reconnect. Removing the header alone cannot immediately clear stored policy. If a worker rollback is needed serve the known-good worker at its original URL, verify activation and test returning profiles. Never reset unrelated cookies or caches.

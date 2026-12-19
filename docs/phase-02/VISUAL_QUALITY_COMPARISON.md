@@ -1,0 +1,9 @@
+# Visual review
+
+[Phase 1B captures](../phase-01b/evidence/2026-12-18T01-52-36-949Z/) and [Phase 2 captures](evidence/qa-2026-12-18T05-31-14-440Z/) have 63 matching PNG names. [Sampling results](evidence/qa-2026-12-18T05-31-14-440Z/visual.csv) use a 10-pixel grid from (2,2) and summed absolute RGB difference above 60. 36 pairs had no samples over threshold. Of the other 27, desktop IFUS had the highest changed count (799 of 12,960). Playback frames and animations were not synchronized. Sampling cannot establish pixel identity or rule out subtle changes.
+
+- [Hero frames](evidence/inspect-2026-12-18T05-24-02-576Z/hero.jpg) at 1, 3.4, 6.3 and 9 seconds showed matching composition with softer dark detail in the smaller version. Both originals remain intact.
+- [Product comparisons](evidence/encode-2026-12-18T05-26-54-677Z/) include [TSPS](evidence/encode-2026-12-18T05-26-54-677Z/TSPS.mp4.jpg). Five sampled frames per re-encode provide RGB PSNR ranges in the video table. The [settled seeks](evidence/layout-2026-12-18T05-33-32-005Z/) include start, middle and end views. An earlier immediate capture could show a blank frame. Waiting 250 ms after seeking resolved that capture issue. Selected TSPS and MPPS frames showed preserved proportions and readable detail.
+- [Photograph proofs](evidence/images-2026-12-18T05-28-31-930Z/) include the field gear comparison. Fine details remained discernible in reviewed samples. I rejected the infrastructure4 trial for visible softness (29.11 dB). [EHRT cone](evidence/images-2026-12-18T05-35-15-233Z/cone.webp.jpg) retained the outline and detail at full dimensions (47.51 dB). The main screenshot set predates that final correction.
+
+No obvious distortion appeared in the reviewed samples. Review moving gradients, small labels, dark scenes and color on physical devices before visual sign-off. PSNR measures sampled differences and cannot certify perceptual equivalence.

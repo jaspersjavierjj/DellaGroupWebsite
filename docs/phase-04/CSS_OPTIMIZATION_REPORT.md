@@ -1,0 +1,4 @@
+# CSS
+52 deployed stylesheets compacted. Phase 3 total 2,140,709 bytes, readable 2,140,620 and generated 1,408,986. Saved 731,723 bytes (34.2%). Individual gzip estimates total 367,504 before and 272,247 after. These are repository totals across pages. See CODE_INVENTORY.csv for individual sizes and page mappings.
+
+Removed the repeated adjacent .company-grid declaration in index.css. Kept the surviving flex layout and 80px gap. Preserved media queries, keyframes, declaration order and specificity. Repeated product layouts remain separate because selector order and breakpoints vary. No critical CSS inlining or asynchronous swap.

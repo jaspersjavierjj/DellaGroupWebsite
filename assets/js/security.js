@@ -437,7 +437,7 @@ not be considered official DELLA Group Corporation content.
 
 
                 const href =
-                    normalize(rawHref);
+                    normalize(link.protocol || rawHref);
 
 
 
@@ -447,7 +447,7 @@ not be considered official DELLA Group Corporation content.
 
                     "vbscript:",
 
-                    "data:text/html"
+                    "data:"
 
                 ];
 
@@ -476,7 +476,7 @@ not be considered official DELLA Group Corporation content.
                 securityLog(
                     "warning",
                     "Blocked navigation to an unsafe link protocol.",
-                    rawHref
+                    "Link omitted"
                 );
 
             },
@@ -718,19 +718,7 @@ not be considered official DELLA Group Corporation content.
                 securityLog(
                     "error",
                     "Website JavaScript error detected.",
-                    {
-                        message:
-                            event.message,
-
-                        filename:
-                            event.filename,
-
-                        line:
-                            event.lineno,
-
-                        column:
-                            event.colno
-                    }
+                    { line: event.lineno, column: event.colno }
                 );
 
             }
@@ -746,7 +734,7 @@ not be considered official DELLA Group Corporation content.
                 securityLog(
                     "error",
                     "Unhandled Promise rejection detected.",
-                    event.reason
+                    "Details omitted"
                 );
 
             }

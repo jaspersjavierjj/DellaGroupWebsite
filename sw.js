@@ -1,4 +1,4 @@
-const VERSION = "della-v3";
+const VERSION = "della-v5";
 
 const STATIC_CACHE = `della-static-${VERSION}`;
 const PAGE_CACHE = `della-pages-${VERSION}`;
@@ -10,10 +10,74 @@ Downloaded when the service worker installs
 =====================================================
 */
 
+// Only published static pages may enter the offline navigation cache.
+const PUBLIC_PAGES = new Set([
+    "/",
+    "/index.html",
+    "/pages/About.html",
+    "/pages/Aquapure.html",
+    "/pages/Argus.html",
+    "/pages/Atlas.html",
+    "/pages/Big_One.html",
+    "/pages/Contact.html",
+    "/pages/Defense.html",
+    "/pages/Dfhs.html",
+    "/pages/Dfsu.html",
+    "/pages/Dwps.html",
+    "/pages/EHRT.html",
+    "/pages/Engagement.html",
+    "/pages/F10.html",
+    "/pages/F20.html",
+    "/pages/F40.html",
+    "/pages/F5.html",
+    "/pages/F8.html",
+    "/pages/FES.html",
+    "/pages/Fortis.html",
+    "/pages/FutureProjects.html",
+    "/pages/Geo.html",
+    "/pages/Healthcare.html",
+    "/pages/Ifss.html",
+    "/pages/Ifus.html",
+    "/pages/Industrial.html",
+    "/pages/Infrastructure.html",
+    "/pages/Meterx.html",
+    "/pages/Mpps.html",
+    "/pages/Ofrs.html",
+    "/pages/Orion.html",
+    "/pages/Parking.html",
+    "/pages/Piac.html",
+    "/pages/Rdss.html",
+    "/pages/Sentinel.html",
+    "/pages/SupportEquipment.html",
+    "/pages/TFAK.html",
+    "/pages/Tier1.html",
+    "/pages/Tier2.html",
+    "/pages/Tier3.html",
+    "/pages/TrustedBy.html",
+    "/pages/Tsps.html",
+    "/pages/Tuglv.html",
+    "/pages/WARCOM.html"
+]);
+
+function publicPage(url) {
+    if (!PUBLIC_PAGES.has(url.pathname)) return false;
+    return !url.search || (url.pathname === "/pages/Big_One.html" &&
+        /^\?article=(big-one|army-quartermaster|army-artillery)$/.test(url.search));
+}
+
+function publicResponse(response, expected) {
+    if (!response || response.status !== 200 || response.redirected ||
+        response.type !== "basic" || new URL(response.url).origin !== self.location.origin) return false;
+    const headers = response.headers;
+    return !/private|no-store/i.test(headers.get("cache-control") || "") &&
+        !/cookie|authorization|\*/i.test(headers.get("vary") || "") &&
+        expected.test(headers.get("content-type") || "");
+}
+
 const CORE_FILES = [
     "/",
     "/index.html",
-    "/favicon.ico"
+    "/assets/images/img/favicon.webp"
 ];
 
 
@@ -43,7 +107,7 @@ self.addEventListener("install", event => {
                         cache: "reload"
                     });
 
-                    if (response && response.ok) {
+                    if (publicResponse(response, url.endsWith(".webp") ? /^image\/webp\b/i : /^text\/html\b/i)) {
                         await cache.put(
                             url,
                             response.clone()
@@ -144,7 +208,7 @@ self.addEventListener("fetch", event => {
     -------------------------------------------------
     */
 
-    if (url.origin !== self.location.origin) {
+    if (url.origin !== self.location.origin || request.headers.has("Authorization") || request.headers.has("Range")) {
         return;
     }
 
@@ -163,6 +227,7 @@ self.addEventListener("fetch", event => {
     */
 
     if (request.mode === "navigate") {
+        if (!publicPage(url)) return;
 
         event.respondWith(
 
@@ -182,8 +247,7 @@ self.addEventListener("fetch", event => {
 
 
                     if (
-                        networkResponse &&
-                        networkResponse.ok
+                        publicResponse(networkResponse, /^text\/html\b/i)
                     ) {
 
                         const cache =
@@ -208,7 +272,8 @@ self.addEventListener("fetch", event => {
                     */
 
                     const cachedPage =
-                        await caches.match(request);
+                        await caches.match(request, { cacheName: PAGE_CACHE }) ||
+                        await caches.match(request, { cacheName: STATIC_CACHE });
 
                     if (cachedPage) {
                         return cachedPage;
@@ -220,7 +285,7 @@ self.addEventListener("fetch", event => {
                     */
 
                     const homePage =
-                        await caches.match("/index.html");
+                        await caches.match("/index.html", { cacheName: STATIC_CACHE });
 
                     if (homePage) {
                         return homePage;
@@ -251,6 +316,13 @@ self.addEventListener("fetch", event => {
     =================================================
     */
 
+    if (!url.pathname.startsWith("/assets/") || (url.search && !/^\?v=[a-z0-9._-]+$/i.test(url.search))) return;
+    const expected = {
+        style: /^text\/css\b/i,
+        script: /^(text|application)\/javascript\b/i,
+        image: /^image\/(webp|jpeg|png)\b/i,
+        font: /^font\//i
+    };
     const CACHEABLE_TYPES = [
         "style",
         "script",
@@ -272,7 +344,7 @@ self.addEventListener("fetch", event => {
                         cache: "no-cache"
                     });
 
-                    if (networkResponse.ok) {
+                    if (publicResponse(networkResponse, expected[request.destination])) {
                         const cache = await caches.open(STATIC_CACHE);
 
                         event.waitUntil(
@@ -280,7 +352,7 @@ self.addEventListener("fetch", event => {
                                 .catch(error => {
                                     console.warn(
                                         "Static file could not be cached:",
-                                        request.url,
+                                        url.pathname,
                                         error
                                     );
                                 })
@@ -290,7 +362,7 @@ self.addEventListener("fetch", event => {
                     return networkResponse;
                 } catch (error) {
                     const cachedResponse =
-                        await caches.match(request);
+                        await caches.match(request, { cacheName: STATIC_CACHE });
 
                     if (cachedResponse) {
                         return cachedResponse;
@@ -298,7 +370,7 @@ self.addEventListener("fetch", event => {
 
                     console.warn(
                         "Static file is unavailable online and in cache:",
-                        request.url,
+                        url.pathname,
                         error
                     );
 

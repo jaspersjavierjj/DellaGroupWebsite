@@ -246,15 +246,13 @@ a {
 }
 
 .dropdown-categories li:hover .icon-plus,
-.consumer-col li:hover .icon-plus,
-.company-col li:hover .icon-plus {
+.company-col li:hover .icon-plus  {
     opacity: 0;
     transform: rotate(180deg);
 }
 
 .dropdown-categories li:hover .icon-minus,
-.consumer-col li:hover .icon-minus,
-.company-col li:hover .icon-minus {
+.company-col li:hover .icon-minus  {
     opacity: 1;
     transform: rotate(0deg);
 }
@@ -297,8 +295,7 @@ a {
 
 .dropdown-info h4,
 .dropdown-categories h4,
-.consumer-col h4,
-.company-col h4 {
+.company-col h4  {
     margin-bottom: 28px;
     color: var(--black);
     font-size: 13px;
@@ -311,14 +308,12 @@ a {
 }
 
 .dropdown-categories ul,
-.consumer-col ul,
-.company-col ul {
+.company-col ul  {
     list-style: none;
 }
 
 .dropdown-categories li,
-.consumer-col li,
-.company-col li {
+.company-col li  {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -343,38 +338,11 @@ a {
     color: #dddddd;
 }
 
-.consumer-dropdown {
-    min-height: 288px;
-    height: auto;
-    gap: 32px;
-    padding: 44px 32px;
-}
 
-.consumer-col {
-    flex: 1;
-    min-width: 0;
-}
 
-.consumer-col h4 {
-    margin-bottom: 10px;
-}
 
-.consumer-col p {
-    margin-bottom: 20px;
-    font-size: 11px;
-    line-height: 1.5;
-}
 
-.consumer-separator {
-    width: 1px;
-    margin: 0 16px;
-    background: var(--black);
-}
 
-.toro {
-    color: #ff0000;
-    font-weight: 700;
-}
 
 .company-dropdown {
     gap: 96px;
@@ -894,9 +862,8 @@ body.mobile-menu-open .scroll-to-top {
 
 /* All desktop dropdown panels */
 .nav-dropdown,
-.consumer-dropdown,
 .company-dropdown,
-.defense-dropdown {
+.defense-dropdown  {
     background: var(--black);
     color: var(--white);
     border-top: 1px solid #242424;
@@ -906,45 +873,33 @@ body.mobile-menu-open .scroll-to-top {
 /* All dropdown headings and copy */
 .nav-dropdown .dropdown-info h4,
 .nav-dropdown .dropdown-categories h4,
-.nav-dropdown .consumer-col h4,
 .nav-dropdown .company-col h4,
 .nav-dropdown .dropdown-info p,
-.nav-dropdown .consumer-col p,
 .nav-dropdown .company-social,
 .nav-dropdown .company-social h4,
-.nav-dropdown .company-social p {
+.nav-dropdown .company-social p  {
     color: var(--white);
 }
 
 /* All dropdown list items and links */
 .nav-dropdown .dropdown-categories li,
-.nav-dropdown .consumer-col li,
 .nav-dropdown .company-col li,
 .nav-dropdown .dropdown-categories li a,
 .nav-dropdown .company-col li a,
 .defense-dropdown .dropdown-categories li,
-.defense-dropdown .dropdown-categories li a {
+.defense-dropdown .dropdown-categories li a  {
     color: var(--white);
 }
 
 .nav-dropdown .dropdown-categories li:hover,
-.nav-dropdown .consumer-col li:hover,
 .nav-dropdown .company-col li:hover,
 .nav-dropdown .dropdown-categories li a:hover,
 .nav-dropdown .company-col li a:hover,
-.defense-dropdown .dropdown-categories li a:hover {
+.defense-dropdown .dropdown-categories li a:hover  {
     color: #b8b8b8;
 }
 
-/* Divider inside Consumer Products dropdown */
-.consumer-separator {
-    background: #444444;
-}
 
-/* Keep TORO brand accent */
-.toro {
-    color: #ff0000;
-}
 
 /* Mobile navigation */
 .mobile-menu-btn {

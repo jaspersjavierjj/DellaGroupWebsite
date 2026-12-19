@@ -1,0 +1,7 @@
+# Sensitive material and release exclusions
+
+The private source review at inventory time enumerated 1,119 working files outside Git, build outputs and current test evidence. It applied pattern checks to 276 non-media/non-archive files. No high-confidence credential-pattern matches were recorded. Binary metadata, archive contents, ignored external locations, Git history, server secrets and production databases have not been certified. No rotation is indicated by these checks. If a real credential is ever confirmed, isolate the artifact, identify its owner, revoke and rotate through the provider and inspect history without logging the value.
+
+The original debug.log, tier.zip and sarkar.zip remain development-only. The public allowlist contains no archive, test, evidence, dotfile, log, server proposal or configuration additions. The generator keeps evidence private. Signature checks now include PNG, JPEG and MP4, additional credential patterns and inline markup checks. Existing hash, path, archive and duplicate controls remain active. A local 404 from the allowlist server confirms its boundary only. It cannot establish actual Apache restrictions. Directory and file permissions require cPanel.
+
+The static candidate contains public corporate contact details by design. No automatic deletion or credential rotation was performed.

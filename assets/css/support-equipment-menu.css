@@ -1,0 +1,6 @@
+/* Keep wrapped product names inside the dropdown on shorter screens. */
+.navbar .nav-dropdown.support-equipment-menu {
+    height: auto;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+}

@@ -1,0 +1,9 @@
+# Inactive Apache 2.4 proposal
+
+[Configuration example](static-apache.conf.example) is private and untested on Apache. No local .htaccess or Apache command was found. The Node preview applied equivalent browser headers. It cannot validate Apache syntax, inheritance, modules or hosting overrides.
+
+Use only in a dedicated static staging directory after confirming it excludes WordPress and host-managed routes. Verify mod_headers, mod_mime, mod_authz_core and the host's Options, FileInfo and AuthConfig permissions. Prefer a host-managed directory block. Confirm DirectoryIndex resolves index.html and test / as well as direct filenames. Replace the collector placeholder only after approving a private receiver. Verify the syntax using the host's config test and actual HTTP responses, including errors and redirects. Do not blindly replace any .htaccess.
+
+The proposal disables indexes and denies hidden filenames and unapproved archive, key and log extensions. Keep hidden directories and all development files out of the document root. FilesMatch alone cannot protect the contents of every hidden directory. Verify .well-known certificate challenges and any approved public downloads separately. It adds MIME mappings and leaves range handling intact. No method blanket, TRACE directive, rewrite, redirect, POST or OPTIONS restriction is applied. Preserve the verified host redirects and existing routing. Review TRACE at virtual-host scope with the provider.
+
+Check upstream and downstream response headers first. The example uses onsuccess unset and always set to avoid duplicate header tables. Do not override an existing stronger policy. Verify the final wire response after proxies. See [Apache mod_headers](https://httpd.apache.org/docs/2.4/mod/mod_headers.html). In case of errors restore the prior file and follow the [rollback guide](PRODUCTION_SECURITY_ROLLOUT_GUIDE.md).

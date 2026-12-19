@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DELLA Group - Global Interactive System</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- GLOBAL TEST CSS -->
+    <link rel="stylesheet"
+          href="/assets/css/globaltest.css?v=1">
+
+    <!-- GLOBE.GL LIBRARY -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2"
+        defer>
+    </script>
+
+    <!-- GLOBAL TEST JAVASCRIPT -->
+    <script
+        src="/assets/js/globaltest.js?v=1"
+        defer>
+    </script>
+
+    <link rel="stylesheet" href="../assets/css/assistant.css">
+</head>
+
+<body>
+    <div id="page-loader" aria-hidden="true"></div>
+    <script async src="../assets/js/page-loader.js"></script>
+
+    <main class="dg-page">
+
+        <section class="dg-system">
+
+            <!-- HEADER -->
+
+            <header class="dg-header">
+
+                <div class="dg-header-title">
+
+                    <p class="dg-eyebrow">
+                        DELLA GROUP / GLOBAL NETWORK
+                    </p>
+
+                    <h1>GLOBAL PRESENCE</h1>
+
+                </div>
+
+                <div class="dg-status">
+
+                    <span class="dg-status-dot"></span>
+
+                    INTERACTIVE
+
+                </div>
+
+            </header>
+
+
+            <!-- MAIN INTERFACE -->
+
+            <div class="dg-layout">
+
+                <!-- GLOBE VIEWPORT -->
+
+                <div class="dg-viewport">
+
+                    <div class="dg-overlay">
+
+                        <p>GEOSPATIAL INTERFACE</p>
+
+                        <p>GLOBAL VIEW / 01</p>
+
+                    </div>
+
+                    <div id="dg-globe"></div>
+
+                    <div id="dg-loading"
+                         role="status">
+
+                        INITIALIZING GLOBAL SYSTEM...
+
+                    </div>
+
+                    <div class="dg-coordinates"
+                         id="dg-coordinates">
+
+                        LAT -- / LNG --
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT LOCATION PANEL -->
+
+                <aside class="dg-sidebar">
+
+                    <p class="dg-sidebar-title">
+                        NETWORK LOCATIONS / 03
+                    </p>
+
+                    <div id="dg-locations"></div>
+
+                    <div class="dg-details"
+                         id="dg-details"
+                         aria-live="polite">
+
+                        Select a location to explore
+                        the global network.
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- BOTTOM CONTROL PANEL -->
+
+            <div class="dg-controls">
+
+                <p class="dg-instructions">
+
+                    DRAG TO ROTATE · CLICK TO PULSE ·
+                    SCROLL TO ZOOM
+
+                </p>
+
+                <div class="dg-control-buttons">
+
+                    <button
+                        type="button"
+                        id="dg-rotation">
+
+                        Pause rotation
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="dg-reset">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../assets/js/search.js" data-catalog-only></script>
+    <script src="../assets/js/assistant-replies.js"></script>
+    <script src="../assets/js/website-knowledge.js"></script>
+    <script src="../assets/js/website-search.js"></script>
+    <script src="../assets/js/assistant.js"></script>
+</body>
+
+</html>

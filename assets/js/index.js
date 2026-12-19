@@ -6,58 +6,98 @@
 ========================================================= */
 
 /* =========================================================
-   NAVBAR DROPDOWN PAGE BLUR
+   DESKTOP NAVIGATION
 ========================================================= */
 
-const navItems = document.querySelectorAll(".nav-item");
+const navbar = document.querySelector(".navbar");
 const pageContent = document.querySelector(".page-content");
 
-navItems.forEach((item) => {
+if (navbar) {
+    const menu = navbar.querySelector(".nav-menu");
+    let current = null;
+    let closeTimer;
 
-    const dropdown = item.querySelector(".nav-dropdown");
+    function closeDropdown() {
+        clearTimeout(closeTimer);
+        if (!current) return;
+        current.classList.remove("dropdown-open");
+        current = null;
+        navbar.classList.remove("dropdown-active", "dropdown-switch");
+        pageContent?.classList.remove("blur");
+    }
 
-    if (!dropdown || !pageContent) return;
+    function openDropdown(item) {
+        clearTimeout(closeTimer);
+        if (current === item || document.body.classList.contains("site-search-open")) return;
+        navbar.classList.toggle("dropdown-switch", !!current);
+        current?.classList.remove("dropdown-open");
+        current = item;
+        current.classList.add("dropdown-open");
+        navbar.classList.add("dropdown-active");
+        pageContent?.classList.add("blur");
+    }
 
-    item.addEventListener("mouseenter", () => {
-        pageContent.classList.add("blur");
+    navbar.querySelectorAll(".nav-item").forEach((item) => {
+        const dropdown = item.querySelector(".nav-dropdown");
+        if (!dropdown) return;
+        item.addEventListener("mouseenter", () => openDropdown(item));
+        item.addEventListener("mouseleave", () => {
+            if (current === item) {
+                clearTimeout(closeTimer);
+                closeTimer = setTimeout(closeDropdown, 150);
+            }
+        });
+        item.addEventListener("focusin", (event) => {
+            if (event.target.matches(":focus-visible")) openDropdown(item);
+        });
+        item.addEventListener("focusout", (event) => {
+            if (current === item && !item.contains(event.relatedTarget) && !item.matches(":hover")) {
+                closeDropdown();
+            }
+        });
     });
 
-    item.addEventListener("mouseleave", () => {
-        pageContent.classList.remove("blur");
+    navbar.classList.add("dropdown-managed");
+    navbar.addEventListener("della:language-open", closeDropdown);
+    navbar.querySelector(".search-link")?.addEventListener("click", closeDropdown);
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !current) return;
+        if (current.contains(document.activeElement)) current.querySelector("a")?.focus();
+        closeDropdown();
     });
-});
+    window.addEventListener("blur", closeDropdown);
+    window.addEventListener("pagehide", closeDropdown);
+    window.addEventListener("resize", () => {
+        if (current && !menu?.getClientRects().length) closeDropdown();
+    });
+}
 
 
 /* =========================================================
    NAVBAR SCROLL HIDE / SHOW
 ========================================================= */
 
-const navbar = document.querySelector(".navbar");
+function getNavbarScrollTop() {
+    const scrollingElement = document.scrollingElement || document.documentElement;
+    const maxScrollTop = Math.max(0, scrollingElement.scrollHeight - scrollingElement.clientHeight);
 
-let lastScrollTop = 0;
+    return Math.min(Math.max(0, window.scrollY), maxScrollTop);
+}
+
+let lastScrollTop = getNavbarScrollTop();
 
 function handleNavbarScroll() {
+    if (!navbar || document.body.style.position === "fixed") return;
 
-    if (!navbar) return;
+    const currentScroll = getNavbarScrollTop();
 
-    const currentScroll =
-        window.pageYOffset ||
-        document.documentElement.scrollTop ||
-        0;
-
-    if (
-        currentScroll > lastScrollTop &&
-        currentScroll > 100
-    ) {
-        navbar.classList.add("nav-hidden");
-    } else {
+    if (navbar.classList.contains("dropdown-active") || currentScroll <= 100 || currentScroll < lastScrollTop) {
         navbar.classList.remove("nav-hidden");
+    } else if (currentScroll > lastScrollTop) {
+        navbar.classList.add("nav-hidden");
     }
 
-    lastScrollTop =
-        currentScroll <= 0
-            ? 0
-            : currentScroll;
+    lastScrollTop = currentScroll;
 }
 
 window.addEventListener(
@@ -111,9 +151,34 @@ function unlockPageScroll() {
         left: 0,
         behavior: "instant"
     });
+    lastScrollTop = getNavbarScrollTop();
 }
 
 if (mobileMenuBtn && mobileMenuPanel) {
+    const company = mobileMenuPanel.querySelector(".mobile-company");
+
+    function syncMobileMenu() {
+        const open = mobileMenuPanel.classList.contains("active");
+        mobileMenuBtn.setAttribute("aria-expanded", String(open));
+        mobileMenuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        mobileMenuBtn.dataset.i18nAriaLabel = open ? "nav.closeMenu" : "nav.openMenu";
+        window.dellaI18n?.applyTranslations(mobileMenuBtn);
+        mobileMenuPanel.inert = !open;
+        mobileMenuPanel.setAttribute("aria-hidden", String(!open));
+        if (company && !open) company.open = false;
+        if (company && open) {
+            const link = mobileMenuPanel.querySelector("a:not(.active)");
+            const style = getComputedStyle(link);
+            company.style.color = style.color;
+            company.querySelector("summary").style.fontSize = style.fontSize;
+        }
+    }
+
+    syncMobileMenu();
+    new MutationObserver(syncMobileMenu).observe(mobileMenuPanel, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
 
     mobileMenuBtn.addEventListener(
         "click",

@@ -1,0 +1,2 @@
+# Render path
+Compare originalOrder and currentOrder in CODE_INVENTORY.csv. External page CSS and the remaining font stylesheets can still block first paint. The redundant font requests and document worker script were avoidable. Smaller stylesheets reduce bytes without changing cascade timing. Preserved dependency order for shared navigation, language initialization, knowledge, replies and search. Kept existing preload and media decisions. Deferring more code could affect the introduction, translation timing and first interaction. No speculative loading changes.

@@ -1,0 +1,2 @@
+# Fonts
+37 redundant Geologica stylesheet references removed. Kept the covering 300, 400, 500, 600 and 700 request, swap behavior, preconnects, fallbacks, icon fonts and existing provider. No new font redistribution or glyph subset. A duplicated CSS request need not imply duplicate WOFF2 downloads. See FONTS.csv for measured resource traffic and profile runs for active faces. Cached responses may transfer zero bytes. CDN availability, regional latency and fallback rendering still need field checks. Review licenses before future self-hosting.

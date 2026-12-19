@@ -1,0 +1,2 @@
+# Duplicates
+Removed 41 window script includes for sw.js. The install, activate and fetch handlers belong to the worker context. Kept cache.js registration where already present and left pages without registration unchanged. Removed 37 redundant Geologica stylesheet links where the retained request covers all requested weights. Removed one adjacent identical grid rule. No shared bundles introduced. Similar product CSS needs a cascade comparison across all products before extraction. Duplicate artwork warning remains outside this code change.

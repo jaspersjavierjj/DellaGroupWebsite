@@ -100,26 +100,6 @@ Destination:
         },
 
 
-        {
-            title: "Consumer Products",
-            code: "",
-            category: "DELLA Group",
-            description:
-                "DELLA Group consumer, personal care and performance products.",
-            keywords: [
-                "consumer",
-                "consumer product",
-                "consumer products",
-                "personal care",
-                "wellness",
-                "toro",
-                "azelane"
-            ],
-            url: "/pages/ConsumerProducts.html"
-        },
-
-
-
         /* =================================================
            INDUSTRIAL
         ================================================= */
@@ -457,97 +437,6 @@ Destination:
 
 
         /* =================================================
-           CONSUMER PRODUCTS
-        ================================================= */
-
-        {
-            title: "TORO Vector",
-            code: "TORO VECTOR",
-            category: "Consumer Products / Well Being",
-            description:
-                "High-performance TORO sports product.",
-            keywords: [
-                "toro",
-                "vector",
-                "sports",
-                "performance",
-                "toro vector"
-            ],
-            url: "https://toro-works.com/"
-        },
-
-
-        {
-            title: "TORO Pulse",
-            code: "TORO PULSE",
-            category: "Consumer Products / Well Being",
-            description:
-                "High-performance TORO sports product.",
-            keywords: [
-                "toro",
-                "pulse",
-                "sports",
-                "performance",
-                "toro pulse"
-            ],
-            url: "https://toro-works.com/"
-        },
-
-
-        {
-            title: "TORO Phantom",
-            code: "TORO PHANTOM",
-            category: "Consumer Products / Well Being",
-            description:
-                "High-performance TORO sports product.",
-            keywords: [
-                "toro",
-                "phantom",
-                "sports",
-                "performance",
-                "toro phantom"
-            ],
-            url: "https://toro-works.com/"
-        },
-
-
-        {
-            title: "TORO Terra",
-            code: "TORO TERRA",
-            category: "Consumer Products / Well Being",
-            description:
-                "High-performance TORO sports product.",
-            keywords: [
-                "toro",
-                "terra",
-                "sports",
-                "performance",
-                "toro terra"
-            ],
-            url: "https://toro-works.com/"
-        },
-
-
-        {
-            title: "Azelane Facial Soap",
-            code: "AZELANE",
-            category: "Consumer Products / Personal Care",
-            description:
-                "Personal care and skincare product.",
-            keywords: [
-                "azelane",
-                "facial soap",
-                "soap",
-                "skincare",
-                "personal care",
-                "azelane soap"
-            ],
-            url: "/pages/ConsumerProducts.html"
-        },
-
-
-
-        /* =================================================
            DELLA DEFENSE
         ================================================= */
 
@@ -871,7 +760,7 @@ Destination:
                 "food preparation",
                 "tier 2"
             ],
-            url: "/pages/Mffs.html"
+            url: "/pages/Tier2.html#mobile-field-feeding-system"
         },
 
 
@@ -1103,6 +992,78 @@ Destination:
 
 
 
+        {
+            title: "DMR Portable Radio & WARCOM™ Tactical Headset",
+            code: "WARCOM",
+            category: "Defense / Support Equipment",
+            description: "DMR portable radio and WARCOM tactical headset.",
+            keywords: ["radio","headset","communications"],
+            url: "/pages/WARCOM.html"
+        },
+
+        {
+            title: "Poseidon Diving Systems",
+            code: "POSEIDON",
+            category: "Defense / Support Equipment",
+            description: "Poseidon diving systems.",
+            keywords: ["diving","dive equipment"],
+            url: "/pages/Poseidon.html"
+        },
+
+        {
+            title: "Fully Automatic Cannon Cleaner",
+            code: "GUNFLASH EVO",
+            category: "Defense / Support Equipment",
+            description: "GunFlash EVO fully automatic cannon cleaner.",
+            keywords: ["gunflash","gun flash","cannon cleaning"],
+            url: "/pages/GunFlash.html"
+        },
+
+        {
+            title: "Fortis F5 Fitness and Conditioning System",
+            code: "F5-SE-01",
+            category: "Defense / Support Equipment",
+            description: "Deployable containerized fitness and conditioning system.",
+            keywords: ["f5","fortis f5"],
+            url: "/pages/F5.html"
+        },
+
+        {
+            title: "Fortis F8 Fitness and Conditioning System",
+            code: "F8-SE-01",
+            category: "Defense / Support Equipment",
+            description: "Deployable containerized fitness and conditioning system.",
+            keywords: ["f8","fortis f8"],
+            url: "/pages/F8.html"
+        },
+
+        {
+            title: "Fortis F10 Fitness and Conditioning System",
+            code: "F10-SE-01",
+            category: "Defense / Support Equipment",
+            description: "Deployable containerized fitness and conditioning system.",
+            keywords: ["f10","fortis f10"],
+            url: "/pages/F10.html"
+        },
+
+        {
+            title: "Fortis F20 Fitness and Conditioning System",
+            code: "F20-SE-01",
+            category: "Defense / Support Equipment",
+            description: "Deployable containerized fitness and conditioning system.",
+            keywords: ["f20","fortis f20"],
+            url: "/pages/F20.html"
+        },
+
+        {
+            title: "Fortis F40 Fitness and Conditioning System",
+            code: "F40-SE-01",
+            category: "Defense / Support Equipment",
+            description: "Deployable containerized fitness and conditioning system.",
+            keywords: ["f40","fortis f40"],
+            url: "/pages/F40.html"
+        },
+
         /* =================================================
            COMPANY
         ================================================= */
@@ -1176,6 +1137,41 @@ Destination:
 
 
         {
+            title: "Global Presence",
+            code: "",
+            category: "Company / Trusted By",
+            description: "Explore the DELLA Group global network on the Trusted By page.",
+            keywords: ["global","global reach","trusted by global","interactive globe","global footprint"],
+            url: "/pages/TrustedBy.html#della-global-system"
+        },
+        {
+            title: "Preparing for the Big One",
+            code: "",
+            category: "Company / Strategic Engagement",
+            description: "DELLA Group strategic engagement article.",
+            keywords: ["big one"],
+            url: "/pages/Big_One.html?article=big-one"
+        },
+
+        {
+            title: "Office of the Army Quartermaster",
+            code: "",
+            category: "Company / Strategic Engagement",
+            description: "DELLA Group strategic engagement article.",
+            keywords: ["army quartermaster"],
+            url: "/pages/Big_One.html?article=army-quartermaster"
+        },
+
+        {
+            title: "Army Artillery",
+            code: "",
+            category: "Company / Strategic Engagement",
+            description: "DELLA Group strategic engagement article.",
+            keywords: ["army artillery"],
+            url: "/pages/Big_One.html?article=army-artillery"
+        },
+
+        {
             title: "Trusted By",
             code: "",
             category: "Company",
@@ -1195,8 +1191,12 @@ Destination:
 
 
     /* =====================================================
-       SEARCH SETTINGS
+       Share the same page records with Ask DELLA.
     ===================================================== */
+    window.dellaSearchIndex = SEARCH_INDEX;
+    if (document.currentScript?.hasAttribute("data-catalog-only")) return;
+
+    /* Search settings */
 
     /*
        Maximum number of search results displayed.
@@ -1236,66 +1236,32 @@ Destination:
        BREAK SEARCH INTO WORDS
     ===================================================== */
 
-    const tokenize = (value = "") => {
+    // Rank the same records and terms, without normalizing the whole catalog on every key.
+    const prepared = new WeakMap();
 
-        return normalize(value)
-
-            .split(/\s+/)
-
-            .filter(Boolean);
-
-    };
-
-
-
-    /* =====================================================
-       SEARCH SCORE SYSTEM
-    ===================================================== */
-
-    function getSearchScore(item, query) {
-
-
-        const q = normalize(query);
-
-
-        if (!q) {
-
-            return 0;
-
+    function fields(item) {
+        let record = prepared.get(item);
+        if (!record) {
+            const title = normalize(item.title);
+            const code = normalize(item.code);
+            const category = normalize(item.category);
+            const description = normalize(item.description);
+            const keywords = normalize((item.keywords || []).join(" "));
+            const allText = [title, code, category, description, keywords].join(" ");
+            record = { title, code, category, description, keywords, allText };
+            prepared.set(item, record);
         }
+        return record;
+    }
 
+    function prepareQuery(value) {
+        const q = normalize(value);
+        return { q, terms: q.split(/\s+/).filter(Boolean) };
+    }
 
-
-        const title =
-            normalize(item.title);
-
-
-        const code =
-            normalize(item.code);
-
-
-        const category =
-            normalize(item.category);
-
-
-        const description =
-            normalize(item.description);
-
-
-        const keywords =
-            normalize(
-                (item.keywords || []).join(" ")
-            );
-
-
-        const allText =
-            `${title} ${code} ${category} ${description} ${keywords}`;
-
-
-        const terms =
-            tokenize(q);
-
-
+    function getSearchScore(item, { q, terms }) {
+        if (!q) return 0;
+        const { title, code, category, description, keywords, allText } = fields(item);
 
         let score = 0;
 
@@ -1473,22 +1439,23 @@ Destination:
     ===================================================== */
 
     function search(query) {
+        const api = window.dellaI18n;
+        const canonical = api?.canonicalQuery(query) || query;
+        const translated = api && api.getCurrentLanguage() !== "en";
 
-
+        const direct = prepareQuery(query);
+        const alternate = canonical !== query ? prepareQuery(canonical) : null;
         return SEARCH_INDEX
 
 
             .map(item => {
-
+                const display = translated ? { ...item, title: api.localize(item.title),
+                    category: api.localize(item.category), description: api.localize(item.description) } : item;
                 return {
-
-                    ...item,
-
-                    _score:
-                        getSearchScore(
-                            item,
-                            query
-                        )
+                    ...display,
+                    _score: Math.max(getSearchScore(item, direct),
+                        alternate ? getSearchScore(item, alternate) : 0,
+                        translated ? getSearchScore(display, direct) : 0)
 
                 };
 
@@ -1593,12 +1560,14 @@ Destination:
 
                         <input
                             class="site-search-input"
-                            id="siteSearchInput"
+                            id="siteSearchInput" maxlength="256"
                             type="search"
                             inputmode="search"
                             autocomplete="off"
                             spellcheck="false"
                             placeholder="Search products, product ID, category..."
+                            data-i18n-placeholder="search.input"
+                            data-i18n-aria-label="search.label"
                             aria-label="Search DELLA Group"
                         >
 
@@ -1611,6 +1580,8 @@ Destination:
                         class="site-search-close"
                         type="button"
                         aria-label="Close search"
+                        data-i18n-aria-label="search.close"
+                        data-i18n-title="search.close"
                         title="Close search"
                     >
 
@@ -1628,7 +1599,7 @@ Destination:
 
 
 
-                <p class="site-search-helper">
+                <p class="site-search-helper" data-i18n="search.help">
 
                     Search by product name, product ID/code,
                     category, system, or keyword.
@@ -1643,7 +1614,7 @@ Destination:
                     aria-live="polite"
                 >
 
-                    <div class="site-search-status">
+                    <div class="site-search-status" data-i18n="search.start">
 
                         Start typing to search the DELLA Group website.
 
@@ -1684,6 +1655,7 @@ Destination:
 
 
 
+        window.dellaI18n?.applyTranslations(panel);
         return panel;
 
     }
@@ -1739,7 +1711,7 @@ Destination:
 
 
         const q =
-            query.trim();
+            query.slice(0, 256).trim();
 
 
 
@@ -1752,7 +1724,7 @@ Destination:
 
             container.innerHTML = `
 
-                <div class="site-search-status">
+                <div class="site-search-status" data-i18n="search.start">
 
                     Start typing to search the DELLA Group website.
 
@@ -1768,7 +1740,10 @@ Destination:
 
 
         const searchResults =
-            search(q);
+            search(q).filter(item =>
+                typeof item.url === "string" &&
+                /^\/pages\/[A-Za-z0-9_-]+\.html(?:#[\w-]+|\?article=[\w-]+)?$/.test(item.url)
+            );
 
 
 
@@ -1781,7 +1756,7 @@ Destination:
 
             container.innerHTML = `
 
-                <div class="site-search-empty">
+                <div class="site-search-empty" data-i18n="search.empty;search.retry">
 
                     No result found for
 
@@ -1819,7 +1794,8 @@ Destination:
         container.innerHTML = `
 
 
-            <div class="site-search-status">
+            <div class="site-search-status" data-i18n="${searchResults.length === 1 ? 'search.one' : 'search.many'}"
+                 data-count="${searchResults.length}" data-query="${escapeHTML(q)}">
 
                 ${searchResults.length}
                 ${resultWord}
@@ -2131,7 +2107,7 @@ Destination:
                 window.requestAnimationFrame(
                     () => {
 
-                        input.focus();
+                        if (isOpen) input.focus();
 
                     }
                 );
@@ -2145,6 +2121,10 @@ Destination:
         /* =================================================
            CLOSE SEARCH
         ================================================= */
+
+        document.addEventListener("della:language-open", () => {
+            if (isOpen) closeSearch();
+        });
 
         function closeSearch(
             {
@@ -2203,6 +2183,7 @@ Destination:
                     results,
                     ""
                 );
+                window.dellaI18n?.applyTranslations(results);
 
             }
 
@@ -2429,6 +2410,12 @@ Destination:
            LIVE SEARCH WHILE TYPING
         ================================================= */
 
+        window.addEventListener("della:translationsready", () => {
+            if (input.value.trim()) {
+                renderResults(results, input.value);
+                window.dellaI18n.applyTranslations(results);
+            }
+        });
         input.addEventListener(
             "input",
             () => {
@@ -2438,6 +2425,7 @@ Destination:
                     results,
                     input.value
                 );
+                window.dellaI18n?.applyTranslations(results);
 
 
             }

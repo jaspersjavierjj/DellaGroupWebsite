@@ -16,11 +16,20 @@
 
     <link rel="icon" type="image/webp" href="/assets/images/img/favicon.webp">
     <link rel="stylesheet" href="/assets/css/about.css?v=20260828-reveal1">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+    <link rel="stylesheet" href="/assets/css/nav-category-links.css">
+    <link rel="stylesheet" href="/assets/css/mobile-company.css">
+    <link rel="stylesheet" href="/assets/css/desktop-navigation.css">
+    <link rel="stylesheet" href="../assets/css/assistant.css">
+    <link rel="stylesheet" href="../assets/css/language.css">
+    <script defer src="../assets/js/language.js"></script>
+    <script defer src="../assets/js/i18n.js"></script>
 </head>
 
 <body>
 
-    <div id="page-loader"></div>
+    <div id="page-loader" aria-hidden="true"></div>
+    <script async src="../assets/js/page-loader.js"></script>
 
     <!-- =====================================================
          NAVBAR
@@ -28,7 +37,7 @@
     <header class="navbar">
 
         <a href="/index.html" class="nav-logo">
-            <img src="/assets/images/logo/DellaGroupDark.webp" alt="Della Group Logo">
+            <img src="/assets/images/logo/DellaGroupDark.webp" alt="Della Group Logo" data-i18n-alt="nav.dellaGroupLogo">
         </a>
 
         <nav class="nav-menu">
@@ -40,7 +49,7 @@
 
             <div class="nav-item">
 
-                <a href="Industrial.html">
+                <a href="Industrial.html" data-i18n="nav.industrial">
                     Industrial
                 </a>
 
@@ -48,11 +57,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.industrialSolution">
                             INDUSTRIAL SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.providesEngineeredIndustrialEquipmentAndSystems">
                             Provides engineered industrial equipment and systems
                             tailored for construction, infrastructure, and facility
                             environments. Our solutions from drilling systems to
@@ -66,7 +75,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -80,7 +89,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.constructionEquipmentSiteSolutions">
                                         Construction Equipment &amp; Site Solutions
                                     </span>
 
@@ -96,7 +105,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.drillingToolsMachinery">
                                         Drilling Tools &amp; Machinery
                                     </span>
 
@@ -112,7 +121,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.smartLightingInfrastructureSystem">
                                         Smart Lighting Infrastructure System
                                     </span>
 
@@ -128,7 +137,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.intelligentUtilityMonitoringSystem">
                                         Intelligent Utility Monitoring System
                                     </span>
 
@@ -144,7 +153,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.waterPurificationSystems">
                                         Water Purification Systems
                                     </span>
 
@@ -160,7 +169,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.dellaAutomatedParkingSystem">
                                         DELLA Automated Parking System
                                     </span>
 
@@ -182,7 +191,7 @@
 
             <div class="nav-item">
 
-                <a href="Healthcare.html">
+                <a href="Healthcare.html" data-i18n="nav.healthcare">
                     Healthcare
                 </a>
 
@@ -190,11 +199,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.healthcareSolution">
                             HEALTHCARE SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.supportsHealthcareInstitutionsAndEmergencyResponse">
                             Supports healthcare institutions and emergency response
                             operations through reliable medical equipment, clinical
                             training systems, and field deployment solutions.
@@ -205,7 +214,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -219,7 +228,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.medicalTrainingSimulations">
                                         Medical Training &amp; Simulations
                                     </span>
 
@@ -235,7 +244,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.patientCareMobility">
                                         Patient Care &amp; Mobility
                                     </span>
 
@@ -251,7 +260,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.emergencyMedicalSolutions">
                                         Emergency Medical Solutions
                                     </span>
 
@@ -267,7 +276,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.medicalInstrumentsDiagnosis">
                                         Medical Instruments &amp; Diagnosis
                                     </span>
 
@@ -283,7 +292,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.safetyProtectiveEquipment">
                                         Safety &amp; Protective Equipment
                                     </span>
 
@@ -299,7 +308,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.waterSanitationSystems">
                                         Water &amp; Sanitation Systems
                                     </span>
 
@@ -323,7 +332,7 @@
 
                 <a
                     href="Infrastructure.html"
-                    class="nav-link-active">
+                    class="nav-link-active" data-i18n="nav.infrastructure">
                     Infrastructure
                 </a>
 
@@ -331,11 +340,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.infrastructureSolution">
                             INFRASTRUCTURE SOLUTION
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.productsSupportingTransportationPublicSafetyFacilities">
                             Products supporting transportation, public safety,
                             facilities management, and field operations.
                         </p>
@@ -345,7 +354,7 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.categories">
                             CATEGORIES
                         </h4>
 
@@ -359,7 +368,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.trafficParkingManagementSystems">
                                         Traffic &amp; Parking Management Systems
                                     </span>
 
@@ -375,7 +384,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.roadSafetyInfrastructureProducts">
                                         Road Safety &amp; Infrastructure Products
                                     </span>
 
@@ -391,7 +400,7 @@
                                         <span class="icon-minus">−</span>
                                     </span>
 
-                                    <span>
+                                    <span data-i18n="nav.eventFieldDeploymentGear">
                                         Event &amp; Field Deployment Gear
                                     </span>
 
@@ -407,239 +416,7 @@
             </div>
 
 
-            <!-- =====================================================
-                 CONSUMER PRODUCTS
-            ====================================================== -->
 
-            <div class="nav-item consumer-dropdown-item">
-
-                <a href="/pages/ConsumerProducts.html">
-                    Consumer Products
-                </a>
-
-
-                <div class="nav-dropdown consumer-dropdown">
-
-
-                    <!-- WELL BEING -->
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            WELL BEING
-                        </h4>
-
-                        <p>
-                            Power meets precision. Crafted carbon for speed and
-                            control. From the road to the court, TORO redefines
-                            performance.
-                        </p>
-
-                    </div>
-
-
-                    <!-- TORO PRODUCTS -->
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PRODUCTS
-                        </h4>
-
-                        <ul>
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">
-                                            TORO
-                                        </span>
-                                        Vector
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">
-                                            TORO
-                                        </span>
-                                        Pulse
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">
-                                            TORO
-                                        </span>
-                                        Phantom
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="https://toro-works.com/">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        <span class="toro">
-                                            TORO
-                                        </span>
-                                        Terra
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-
-                    <div class="consumer-separator"></div>
-
-
-                    <!-- PERSONAL CARE -->
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PERSONAL CARE
-                        </h4>
-
-                        <p>
-                            Products designed for personal care and everyday
-                            consumer use.
-                        </p>
-
-                    </div>
-
-
-                    <!-- PERSONAL CARE PRODUCTS -->
-
-                    <div class="consumer-col">
-
-                        <h4>
-                            PRODUCTS
-                        </h4>
-
-                        <ul>
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Azelane Facial Soap
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Skincare Products
-                                    </span>
-
-                                </a>
-
-                            </li>
-
-
-                            <li>
-
-                                <a href="/pages/ConsumerProducts.html">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Wellness Products
-                                    </span>
-
-                                </a>
-
-                            </li>
-                            
-                            <li>
-                                <a href="/pages/Infrastructure.html#professional-apparel">
-
-                                    <span class="list-icon">
-                                        <span class="icon-plus">+</span>
-                                        <span class="icon-minus">−</span>
-                                    </span>
-
-                                    <span>
-                                        Professional Apparel
-                                    </span>
-
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-                </div>
-
-            </div>
 
 
             <span class="nav-separator"></span>
@@ -669,11 +446,11 @@
 
                     <div class="dropdown-info">
 
-                        <h4>
+                        <h4 data-i18n="nav.systemArchitecture">
                             SYSTEM ARCHITECTURE
                         </h4>
 
-                        <p>
+                        <p data-i18n="nav.weDevelopSurvivableSustainmentSystemsDesigned">
                             We develop survivable sustainment systems designed to
                             address operational gaps exposed by modern warfare.
                             Our focus is the integration of sustainment capability
@@ -685,43 +462,35 @@
 
                     <div class="dropdown-categories">
 
-                        <h4>
+                        <h4 data-i18n="nav.layers">
                             LAYERS
                         </h4>
 
                         <ul>
 
-                            <li>
-                                <span class="list-icon">
+                            <li><a class="nav-category-link" href="/pages/Tier1.html" data-i18n="nav.tier1"><span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                TIER 1
-                            </li>
+                                TIER 1</a></li>
 
-                            <li>
-                                <span class="list-icon">
+                            <li><a class="nav-category-link" href="/pages/Tier2.html" data-i18n="nav.tier2"><span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                TIER 2
-                            </li>
+                                TIER 2</a></li>
 
-                            <li>
-                                <span class="list-icon">
+                            <li><a class="nav-category-link" href="/pages/Tier3.html" data-i18n="nav.tier3"><span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                TIER 3
-                            </li>
+                                TIER 3</a></li>
 
-                            <li>
-                                <span class="list-icon">
+                            <li><a class="nav-category-link" href="/pages/SupportEquipment.html" data-i18n="nav.supportEquipment"><span class="list-icon">
                                     <span class="icon-plus">+</span>
                                     <span class="icon-minus">−</span>
                                 </span>
-                                SUPPORT EQUIPMENT
-                            </li>
+                                SUPPORT EQUIPMENT</a></li>
 
                         </ul>
 
@@ -739,14 +508,14 @@
         ================================================== -->
         <div class="nav-actions">
 
-            <a href="#" class="search-link">
+            <a href="#" class="search-link" data-i18n="nav.search">
                 Search
                 <span class="material-icons">search</span>
             </a>
 
             <div class="nav-item company-item">
 
-                <a href="About.html" class="company-link">
+                <a href="About.html" class="company-link" data-i18n="nav.company">
                     Company
 
                     <span class="company-icon">
@@ -758,15 +527,15 @@
                 <div class="nav-dropdown company-dropdown">
 
                     <div class="dropdown-info">
-                        <h4>COMPANY</h4>
+                        <h4 data-i18n="nav.companyAlt">COMPANY</h4>
 
-                        <p>
+                        <p data-i18n="nav.learnMoreAboutDellaGroupOur">
                             Learn more about Della Group, our operating divisions,
                             leadership, projects, and long-term development direction.
                         </p>
 
                         <div class="company-social">
-                            <h4>SOCIAL</h4>
+                            <h4 data-i18n="nav.social">SOCIAL</h4>
                             <p class="ig">IG</p>
                         </div>
                     </div>
@@ -775,11 +544,11 @@
                     <div class="dropdown-categories company-grid">
 
                         <div class="company-col">
-                            <h4>LEARN MORE</h4>
+                            <h4 data-i18n="nav.learnMore">LEARN MORE</h4>
 
                             <ul>
                                 <li>
-                                    <a href="Contact.html">
+                                    <a href="Contact.html" data-i18n="nav.contactUs">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -789,7 +558,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="About.html">
+                                    <a href="About.html" data-i18n="nav.aboutUs">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -799,7 +568,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="About.html#mission">
+                                    <a href="About.html#mission" data-i18n="nav.mission">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -809,7 +578,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="About.html#vision">
+                                    <a href="About.html#vision" data-i18n="nav.vision">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -822,11 +591,11 @@
 
 
                         <div class="company-col">
-                            <h4>EXPLORE</h4>
+                            <h4 data-i18n="nav.explore">EXPLORE</h4>
 
                             <ul>
                                 <li>
-                                    <a href="Engagement.html">
+                                    <a href="Engagement.html" data-i18n="nav.strategicEngagement">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -836,7 +605,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="FutureProjects.html">
+                                    <a href="FutureProjects.html" data-i18n="nav.futureProjects">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -846,7 +615,7 @@
                                 </li>
 
                                 <li>
-                                    <a href="TrustedBy.html">
+                                    <a href="TrustedBy.html" data-i18n="nav.trustedBy">
                                         <span class="list-icon">
                                             <span class="icon-plus">+</span>
                                             <span class="icon-minus">−</span>
@@ -870,7 +639,7 @@
             class="mobile-menu-btn"
             type="button"
             aria-label="Open menu"
-            aria-expanded="false">
+            aria-expanded="false" data-i18n-aria-label="nav.openMenu">
 
             <span class="material-icons" aria-hidden="true">
                 menu
@@ -886,17 +655,19 @@
     ====================================================== -->
     <div class="mobile-menu-panel" aria-hidden="true">
 
-        <a href="#" class="mobile-menu-link-search">Search</a>
-        <a href="Industrial.html">Industrial</a>
-        <a href="Healthcare.html">Healthcare</a>
-        <a href="Infrastructure.html">Infrastructure</a>
-        <a href="ConsumerProducts.html">Consumer Products</a>
+        <a href="#" class="mobile-menu-link-search" data-i18n="nav.search">Search</a>
+        <a href="Industrial.html" data-i18n="nav.industrial">Industrial</a>
+        <a href="Healthcare.html" data-i18n="nav.healthcare">Healthcare</a>
+        <a href="Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
         <a href="Defense.html">DELLA DEFENSE</a>
-        <a href="About.html" class="active">About</a>
-        <a href="Engagement.html">Strategic Engagement</a>
-        <a href="FutureProjects.html">Future Projects</a>
-        <a href="TrustedBy.html">Trusted By</a>
-        <a href="Contact.html">Contact Us</a>
+        <details class="mobile-company">
+            <summary data-i18n="nav.company">Company</summary>
+            <a href="/pages/About.html" class="active" aria-current="page" data-i18n="nav.aboutPage">About</a>
+            <a href="/pages/Engagement.html" data-i18n="nav.strategicEngagement">Strategic Engagement</a>
+            <a href="/pages/FutureProjects.html" data-i18n="nav.futureProjects">Future Projects</a>
+            <a href="/pages/TrustedBy.html" data-i18n="nav.trustedBy">Trusted By</a>
+        </details>
+        <a href="Contact.html" data-i18n="nav.contactUs">Contact Us</a>
 
     </div>
 
@@ -915,11 +686,11 @@
 
                 <div class="about-intro__inner">
 
-                    <p class="about-intro__eyebrow">
+                    <p class="about-intro__eyebrow" data-i18n="company.dellaGroupCompanyProfile">
                         DELLA GROUP / COMPANY PROFILE
                     </p>
 
-                    <h1>
+                    <h1 data-i18n="company.about;">
                         ABOUT<br>
                         DELLA GROUP
                     </h1>
@@ -944,16 +715,16 @@
 
                         <div>
 
-                            <p class="about-company__label">
+                            <p class="about-company__label" data-i18n="company.aboutDellaGroup">
                                 ABOUT DELLA GROUP
                             </p>
 
-                            <h3>
+                            <h3 data-i18n="company.practicalSolutions;company.realWorldExecution">
                                 PRACTICAL SOLUTIONS.<br>
                                 REAL-WORLD EXECUTION.
                             </h3>
 
-                            <p>
+                            <p data-i18n="company.providesInfrastructureAndOperationalSolutionsThat">
                                 <strong>DELLA Group</strong> provides infrastructure
                                 and operational solutions that support cities,
                                 governments, and working environments across Asia and
@@ -962,7 +733,7 @@
                                 and real-world performance across diverse operational needs.
                             </p>
 
-                            <p>
+                            <p data-i18n="company.basedInSilangCaviteWithOperations">
                                 Based in Silang, Cavite, with operations in Taguig City,
                                 Philippines, DELLA Group supports government, public, and
                                 private sector partners through structured execution from
@@ -971,7 +742,7 @@
                                 in real-world environments.
                             </p>
 
-                            <p class="about-company__statement">
+                            <p class="about-company__statement" data-i18n="company.designedForEnvironmentsWhereReliabilityAnd">
                                 Designed for environments where reliability and continuity
                                 are essential, not optional.
                             </p>
@@ -992,18 +763,18 @@
 
                 <div class="about-purpose__heading scroll-reveal reveal-up">
 
-                    <p>
+                    <p data-i18n="company.03Direction">
                         03 / DIRECTION
                     </p>
 
                     <div>
 
-                        <h2>
+                        <h2 data-i18n="company.vision;company.mission">
                             VISION &amp;<br>
                             MISSION
                         </h2>
 
-                        <p>
+                        <p data-i18n="company.dellaGroupDevelopsIntegratedSolutionsFor">
                             DELLA Group develops integrated solutions for infrastructure,
                             operational, and survivability environments with emphasis on
                             execution, reliability, and sustained real-world performance.
@@ -1028,16 +799,16 @@
 
                         <div class="about-purpose-card__body">
 
-                            <p class="about-purpose-card__label">
+                            <p class="about-purpose-card__label" data-i18n="company.visionAlt">
                                 VISION
                             </p>
 
-                            <h3>
+                            <h3 data-i18n="company.trustedSystems;company.longTermPerformance">
                                 TRUSTED SYSTEMS.<br>
                                 LONG-TERM PERFORMANCE.
                             </h3>
 
-                            <p>
+                            <p data-i18n="company.toBecomeATrustedSystemsIntegrator">
                                 To become a trusted systems integrator across infrastructure,
                                 operational, and survivability environments, delivering
                                 integrated solutions that support efficient operations and
@@ -1063,16 +834,16 @@
 
                         <div class="about-purpose-card__body">
 
-                            <p class="about-purpose-card__label">
+                            <p class="about-purpose-card__label" data-i18n="company.mission">
                                 MISSION
                             </p>
 
-                            <h3>
+                            <h3 data-i18n="company.integratedSolutions;company.sustainedExecution">
                                 INTEGRATED SOLUTIONS.<br>
                                 SUSTAINED EXECUTION.
                             </h3>
 
-                            <p>
+                            <p data-i18n="company.dellaGroupDeliversIntegratedInfrastructureAnd">
                                 DELLA Group delivers integrated infrastructure and
                                 operational solutions that support government and
                                 organizational needs. Through structured implementation
@@ -1102,32 +873,14 @@
                 <img
                     src="/assets/images/logo/DellaGroupLight.webp"
                     alt="Della Group Logo"
-                    class="footer-logo">
+                    class="footer-logo" data-i18n-alt="nav.dellaGroupLogo">
 
                 <div class="footer-addresses">
 
                     <div class="footer-address">
 
-                        <h4>
-                            MAIN OFFICE
-                        </h4>
-
-                        <p>
-                            Aston Two, Serendra Bldg., 26th<br>
-                            Ave, Fort Bonifacio, Taguig City,<br>
-                            Philippines
-                        </p>
-
-                    </div>
-
-
-                    <div class="footer-line"></div>
-
-
-                    <div class="footer-address">
-
-                        <h4>
-                            BRANCH OFFICE
+                        <h4 data-i18n="footer.headquarters">
+                            HEADQUARTERS
                         </h4>
 
                         <p>
@@ -1151,7 +904,7 @@
                         class="footer-toggle"
                         type="button">
 
-                        <span>
+                        <span data-i18n="nav.companyAlt">
                             COMPANY
                         </span>
 
@@ -1163,19 +916,19 @@
 
                     <div class="footer-links">
 
-                        <a href="About.html#mission">
+                        <a href="About.html#mission" data-i18n="nav.mission">
                             Mission
                         </a>
 
-                        <a href="About.html#vision">
+                        <a href="About.html#vision" data-i18n="nav.vision">
                             Vision
                         </a>
 
-                        <a href="About.html">
+                        <a href="About.html" data-i18n="nav.aboutUs">
                             About Us
                         </a>
 
-                        <a href="TrustedBy.html">
+                        <a href="TrustedBy.html" data-i18n="nav.trustedBy">
                             Trusted By
                         </a>
 
@@ -1191,7 +944,7 @@
                         class="footer-toggle"
                         type="button">
 
-                        <span>
+                        <span data-i18n="footer.ourServices">
                             OUR SERVICES
                         </span>
 
@@ -1203,12 +956,12 @@
 
                     <div class="footer-links">
 
-                            <a href="Defense.html">Defense</a>
-                            <a href="Industrial.html">Industrial</a>
-                            <a href="Infrastructure.html">Infrastructure</a>
-                            <a href="Healthcare.html">Medical</a>
-                            <a href="Industrial.html">Supply Chain</a>
-                            <a href="Aquapure.html">Water Treatment</a>
+                            <a href="Defense.html" data-i18n="footer.defense">Defense</a>
+                            <a href="Industrial.html" data-i18n="nav.industrial">Industrial</a>
+                            <a href="Infrastructure.html" data-i18n="nav.infrastructure">Infrastructure</a>
+                            <a href="Healthcare.html" data-i18n="footer.medical">Medical</a>
+                            <a href="Industrial.html" data-i18n="footer.supplyChain">Supply Chain</a>
+                            <a href="Aquapure.html" data-i18n="footer.waterTreatment">Water Treatment</a>
 
                     </div>
 
@@ -1222,7 +975,7 @@
                         class="footer-toggle"
                         type="button">
 
-                        <span>
+                        <span data-i18n="footer.contactUs">
                             CONTACT US
                         </span>
 
@@ -1260,7 +1013,7 @@
         class="scroll-to-top"
         type="button"
         aria-label="Scroll back to the top"
-        title="Back to top">
+        title="Back to top" data-i18n-aria-label="footer.scrollBackToTheTop" data-i18n-title="footer.backToTop">
 
         <span
             class="material-icons"
@@ -1274,9 +1027,12 @@
     <!-- SHARED JS -->
     <script src="/assets/js/common.js"></script>
     <script src="/assets/js/search.js"></script>
-    <script src="/assets/js/index.js?v=20260828-reveal1"></script>
+    <script src="/assets/js/index.js?v=20261217-language1"></script>
     <script src="/assets/js/cache.js"></script>
-    <script src="/sw.js"></script>
 
+    <script src="../assets/js/assistant-replies.js"></script>
+    <script src="../assets/js/website-knowledge.js"></script>
+    <script src="../assets/js/website-search.js"></script>
+    <script src="../assets/js/assistant.js"></script>
 </body>
 </html>

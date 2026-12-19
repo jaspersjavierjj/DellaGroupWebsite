@@ -1,0 +1,31 @@
+# INACTIVE Apache 2.4 staging example. Dedicated static root only.
+# Serve only after prerequisites in APACHE_HARDENING_PROPOSAL.md.
+Options -Indexes
+AddType text/javascript .js
+AddType text/css .css
+AddType application/json .json
+AddType video/mp4 .mp4
+AddType image/webp .webp
+AddType image/png .png
+AddType image/jpeg .jpg .jpeg
+<FilesMatch "(?i)^(?!\\.well-known$)(?:\\..+|.*\\.(?:bak|backup|log|sql|env|map|pem|key|pfx|zip|7z|tar|gz|old|tmp))$">
+    Require all denied
+</FilesMatch>
+Header onsuccess unset X-Content-Type-Options
+Header always set X-Content-Type-Options "nosniff"
+Header onsuccess unset Referrer-Policy
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header onsuccess unset X-Frame-Options
+Header always set X-Frame-Options "SAMEORIGIN"
+Header onsuccess unset Permissions-Policy
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+<FilesMatch "^(?!TrustedBy[.]html$)(?:.+[.]html|sw[.]js)$">
+    Header onsuccess unset Content-Security-Policy-Report-Only
+    Header always set Content-Security-Policy-Report-Only "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; report-uri /REPLACE-WITH-APPROVED-COLLECTOR"
+</FilesMatch>
+<FilesMatch "^TrustedBy[.]html$">
+    Header onsuccess unset Content-Security-Policy-Report-Only
+    Header always set Content-Security-Policy-Report-Only "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; media-src 'self'; connect-src 'self' https://raw.githubusercontent.com/datasets/geo-boundaries-world-110m/main/countries.geojson; frame-src 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'; report-uri /REPLACE-WITH-APPROVED-COLLECTOR"
+</FilesMatch>
+# TLS virtual host only, after approval and checks
+# Header always set Strict-Transport-Security "max-age=300"
